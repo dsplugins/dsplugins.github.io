@@ -30,6 +30,10 @@ const ORIGIN = 'https://dsplugins.dev';
 // The Marketplace listing by app ID: it redirects to whatever the listing's name makes the URL, so
 // a rename never breaks a link. Pages add UTM tags (README → "Links to the Marketplace listing").
 const LISTING = 'https://marketplace.atlassian.com/apps/2134578868';
+// Other pages about this same app, for the structured data's sameAs and llms.txt (scope-planner
+// docs/SEO.md, row B2): the Product Hunt page is public since the launch on 2026-11-27.
+const PRODUCT_HUNT = 'https://www.producthunt.com/products/scope-planner-for-jira';
+const DEMO_VIDEO = 'https://www.youtube.com/watch?v=Fwu-1fwdugA';
 const LISTING_FOOTER = `${LISTING}?utm_source=dsplugins.dev&amp;utm_medium=referral&amp;utm_campaign=website&amp;utm_content=footer`;
 
 /**
@@ -569,7 +573,7 @@ function structuredData(page, title, description, mainHtml) {
             operatingSystem: 'Jira Cloud',
             softwareHelp: { '@type': 'CreativeWork', url: `${ORIGIN}/guide/` },
             installUrl: LISTING,
-            sameAs: [LISTING],
+            sameAs: [LISTING, PRODUCT_HUNT],
             publisher: { '@id': ORG['@id'] },
           },
           { '@type': 'FAQPage', '@id': `${url}#faq`, url, mainEntity: faqFrom(mainHtml) },
@@ -905,6 +909,8 @@ ${llmsGroup((p) => p.src.startsWith('articles'))}
 ${llmsGroup((p) => ['about.md', 'privacy.md', 'terms.md'].includes(p.src))}
 - [Atlassian Marketplace listing](${LISTING}): install, pricing tab and reviews.
 - [DSPlugins partner page on the Marketplace](https://marketplace.atlassian.com/vendors/1218450/)
+- [Product Hunt](${PRODUCT_HUNT}): the launch page (November 27, 2026), with comments and reviews.
+- [Demo video](${DEMO_VIDEO}): a 37-second demo of the app.
 - [Sitemap](${ORIGIN}/sitemap.xml): every public page.
 `;
 if (/@(?!dsplugins\.dev\b)/.test(llms) || /\bundefined\b/.test(llms)) {
