@@ -40,4 +40,6 @@
 - [About DSPlugins | Apps for Jira Cloud](https://dsplugins.dev/about/): DSPlugins builds focused apps for Jira Cloud that keep your data where it already lives. Who we are, what we make and how to reach us.
 - [Atlassian Marketplace listing](https://marketplace.atlassian.com/apps/2134578868): install, pricing tab and reviews.
 - [DSPlugins partner page on the Marketplace](https://marketplace.atlassian.com/vendors/1218450/)
+- [Product Hunt](https://www.producthunt.com/products/scope-planner-for-jira): the launch page (November 27, 2026), with comments and reviews.
+- [Demo video](https://www.youtube.com/watch?v=Fwu-1fwdugA): a 37-second demo of the app.
 - [Sitemap](https://dsplugins.dev/sitemap.xml): every public page.
