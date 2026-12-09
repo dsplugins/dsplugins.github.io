@@ -151,7 +151,7 @@ const PAGES = [
     nav: false,
     title: 'Articles on Jira estimation and sprint planning | DSPlugins',
     description:
-      'Practical articles on estimating in Jira: story points, bulk editing, story points vs. hours, sprint velocity and velocity per assignee.',
+      'Articles on estimating in Jira: story points, bulk editing, story points vs. hours, original vs. remaining estimate, sprint velocity and velocity per assignee.',
   },
   {
     src: 'articles/bulk-edit-story-points.md',
@@ -181,7 +181,7 @@ const PAGES = [
     title: 'Story Points vs Hours in Jira: Which to Use | DSPlugins',
     description:
       'Story points or hours in Jira: what Story Points, Original and Remaining Estimate are for, which field the board reads, and whether a point equals hours.',
-    related: ['articles/story-points-in-jira', 'articles/sprint-velocity-in-jira'],
+    related: ['articles/original-vs-remaining-estimate-in-jira', 'articles/story-points-in-jira', 'articles/sprint-velocity-in-jira'],
     figures: [
       { section: 'picking-a-scale-for-story-points', after: 'T-shirt sizes are not numbers', img: 'shots/screenshot-1b-scales', w: 480, h: 470,
         caption: 'Scope Planner’s <b>⚙️ Preferences</b>: each person picks a story-points scale and how time cells step.' },
@@ -239,6 +239,26 @@ const PAGES = [
     figures: [
       { section: 'estimating-a-whole-sprints-story-points-at-once', after: 'Detect Fields', img: 'guide/admin-detect', w: 790, h: 640,
         caption: 'Scope Planner’s admin page after <b>🔍 Detect Fields</b>: on this test site two fields could hold story points, so the app asks which one to use.' },
+    ],
+  },
+  {
+    src: 'articles/original-vs-remaining-estimate-in-jira.md',
+    out: 'articles/original-vs-remaining-estimate-in-jira',
+    label: 'Original vs remaining estimate in Jira',
+    eyebrow: 'Articles',
+    nav: false,
+    published: '2026-12-09',
+    // Promotion plan v2, article 5 (scope-planner docs/SEO.md, "Порядок работ"): the query is
+    // "original vs remaining estimate jira", the one topic in the plan where planning-poker apps do not compete.
+    title: 'Original vs Remaining Estimate in Jira: How to Set Both | DSPlugins',
+    description:
+      'Original vs remaining estimate in Jira: what each field means, how logging work changes them, why bulk change can\'t edit them, and how to set both for a sprint.',
+    related: ['articles/story-points-vs-time-estimates', 'articles/bulk-edit-story-points-in-jira'],
+    figures: [
+      { section: 'original-and-remaining-for-a-whole-sprint-in-one-table', img: 'shots/highlight-1-whole-sprint', w: 1120, h: 765,
+        caption: 'Scope Planner: <b>⏱ Original</b> and <b>⏳ Remaining</b> in every row, next to 🎯 Story Points, and the totals of both above the table.' },
+      { section: 'original-and-remaining-for-a-whole-sprint-in-one-table', after: 'One value on many rows', img: 'shots/screenshot-1c-bulk', w: 1120, h: 560,
+        caption: 'Tick rows and the bulk bar appears above the table: <b>⏱ Orig</b> and <b>⏳ Rem</b> set one value on every selected issue, and <b>Delete Estimates ▾</b> clears a batch.' },
     ],
   },
 ];

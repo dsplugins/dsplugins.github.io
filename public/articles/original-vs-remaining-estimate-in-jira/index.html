@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Original vs Remaining Estimate in Jira: How to Set Both | DSPlugins</title>
+<meta name="description" content="Original vs remaining estimate in Jira: what each field means, how logging work changes them, why bulk change can't edit them, and how to set both for a sprint.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#4f46e5">
+<link rel="canonical" href="https://dsplugins.dev/articles/original-vs-remaining-estimate-in-jira/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-09">
+<meta property="article:modified_time" content="2026-12-09">
+<meta property="og:site_name" content="DSPlugins">
+<meta property="og:title" content="Original vs Remaining Estimate in Jira: How to Set Both | DSPlugins">
+<meta property="og:description" content="Original vs remaining estimate in Jira: what each field means, how logging work changes them, why bulk change can't edit them, and how to set both for a sprint.">
+<meta property="og:url" content="https://dsplugins.dev/articles/original-vs-remaining-estimate-in-jira/">
+<meta property="og:image" content="https://dsplugins.dev/assets/og-banner.png">
+<meta property="og:image:width" content="1120">
+<meta property="og:image:height" content="548">
+<meta property="og:image:alt" content="Scope Planner — bulk sprint estimation for Jira Cloud">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://dsplugins.dev/articles/original-vs-remaining-estimate-in-jira/","url":"https://dsplugins.dev/articles/original-vs-remaining-estimate-in-jira/","headline":"Original vs Remaining Estimate in Jira: How to Set Both","inLanguage":"en","description":"Original vs remaining estimate in Jira: what each field means, how logging work changes them, why bulk change can't edit them, and how to set both for a sprint.","datePublished":"2026-12-09","dateModified":"2026-12-09","image":"https://dsplugins.dev/assets/og-banner.png","author":{"@id":"https://dsplugins.dev/#org"},"publisher":{"@type":"Organization","@id":"https://dsplugins.dev/#org","name":"DSPlugins","url":"https://dsplugins.dev/","logo":"https://dsplugins.dev/assets/favicon.svg","email":"support@dsplugins.dev","sameAs":["https://marketplace.atlassian.com/vendors/1218450/","https://www.youtube.com/@dsplugins","https://github.com/dsplugins"]},"isPartOf":{"@id":"https://dsplugins.dev/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Scope Planner","item":"https://dsplugins.dev/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://dsplugins.dev/articles/"},{"@type":"ListItem","position":3,"name":"Original vs remaining estimate in Jira","item":"https://dsplugins.dev/articles/original-vs-remaining-estimate-in-jira/"}]},{"@type":"FAQPage","@id":"https://dsplugins.dev/articles/original-vs-remaining-estimate-in-jira/#faq","url":"https://dsplugins.dev/articles/original-vs-remaining-estimate-in-jira/","mainEntity":[{"@type":"Question","name":"What is the difference between original estimate and remaining estimate in Jira?","acceptedAnswer":{"@type":"Answer","text":"The original estimate is how long a work item was expected to take when it was planned, and logging work does not change it. The remaining estimate is how much is left now: Jira lowers it as people log time, and you can correct it by hand."}},{"@type":"Question","name":"Does logging work change the original estimate in Jira?","acceptedAnswer":{"@type":"Answer","text":"No. Logging work adds to Time Spent and lowers the remaining estimate. The original estimate stays as it was, so you can compare the plan with the time actually taken."}},{"@type":"Question","name":"Why doesn't the remaining estimate change when I change the original estimate?","acceptedAnswer":{"@type":"Answer","text":"Once work has been logged on a work item, Jira calculates the remaining estimate from the logged time, and a new original estimate no longer moves it. Set Time remaining by hand in the Time tracking field, or use an automation rule that copies one into the other."}},{"@type":"Question","name":"Can you bulk edit the original or remaining estimate in Jira?","acceptedAnswer":{"@type":"Answer","text":"No. Atlassian lists Original Estimate, Remaining Estimate and Time Spent among the fields bulk change cannot edit. Set them one work item at a time, import a CSV with the values in seconds, or use an app that edits a whole sprint in a table."}},{"@type":"Question","name":"How do I change the remaining estimate without logging time?","acceptedAnswer":{"@type":"Answer","text":"Open the work item and select the Time tracking field. Leave Time spent empty, type the new value in Time remaining, and save."}},{"@type":"Question","name":"How many hours is a day in Jira time tracking?","acceptedAnswer":{"@type":"Answer","text":"Eight by default, and a week is five days. A Jira administrator can change both under Settings → Work items → Time Tracking."}}]}]}</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=6ed06f7b1c">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="DSPlugins — home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#0F172A"/>
+        <circle cx="32" cy="32" r="19" fill="#FBBF24" opacity=".2"/>
+        <g fill="#FBBF24"><circle cx="32" cy="32" r="11"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(0 32 32)"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(45 32 32)"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(90 32 32)"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(135 32 32)"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(180 32 32)"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(225 32 32)"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(270 32 32)"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(315 32 32)"/></g>
+      </svg>
+        <span>DSPlugins</span>
+      </a>
+      <nav class="nav" aria-label="Site">
+        <a href="/">Scope Planner</a>
+        <a href="/guide/">User guide</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+      </nav>
+      <a class="btn btn-sm header-cta" href="mailto:support@dsplugins.dev">Contact</a>
+      <details class="menu">
+        <summary aria-label="Menu"><span></span></summary>
+        <nav aria-label="Site (mobile)">
+          <a href="/">Scope Planner</a>
+          <a href="/guide/">User guide</a>
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+          <a href="mailto:support@dsplugins.dev">support@dsplugins.dev</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main">
+    <div class="doc-head">
+      <div class="wrap">
+        <p class="eyebrow">Scope Planner &middot; <a href="/articles/">Articles</a></p>
+        <h1>Original vs remaining estimate in Jira — and how to set both for a whole sprint</h1>
+        <p class="doc-meta">Last updated: 9 December 2026</p>
+        <p class="doc-meta">By the team behind Scope Planner &middot; <a href="/about/">About DSPlugins</a></p>
+      </div>
+    </div>
+    <div class="wrap doc">
+      <aside class="toc" aria-label="On this page">
+        <nav class="toc-side">
+          <p class="toc-title">On this page</p>
+          <ol>
+            <li><a href="#what-each-field-means">What each field means</a></li>
+            <li><a href="#how-the-remaining-estimate-changes">How the remaining estimate changes</a></li>
+            <li><a href="#what-happens-when-you-change-the-original-estimate">What happens when you change the original estimate</a></li>
+            <li><a href="#which-estimate-the-board-uses">Which estimate the board uses</a></li>
+            <li><a href="#setting-both-for-a-whole-sprint-in-jira">Setting both for a whole sprint in Jira</a></li>
+            <li><a href="#finding-gaps-with-jql">Finding gaps with JQL</a></li>
+            <li><a href="#original-and-remaining-for-a-whole-sprint-in-one-table">Original and remaining for a whole sprint in one table</a></li>
+            <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+          </ol>
+        </nav>
+        <details class="toc-fold">
+          <summary>On this page</summary>
+          <ol>
+            <li><a href="#what-each-field-means">What each field means</a></li>
+            <li><a href="#how-the-remaining-estimate-changes">How the remaining estimate changes</a></li>
+            <li><a href="#what-happens-when-you-change-the-original-estimate">What happens when you change the original estimate</a></li>
+            <li><a href="#which-estimate-the-board-uses">Which estimate the board uses</a></li>
+            <li><a href="#setting-both-for-a-whole-sprint-in-jira">Setting both for a whole sprint in Jira</a></li>
+            <li><a href="#finding-gaps-with-jql">Finding gaps with JQL</a></li>
+            <li><a href="#original-and-remaining-for-a-whole-sprint-in-one-table">Original and remaining for a whole sprint in one table</a></li>
+            <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+          </ol>
+        </details>
+      </aside>
+      <article class="prose">
+<p><strong>Short answer:</strong> the <strong>Original Estimate</strong> is how long a work item was expected to take when it was
+planned, and Jira never changes it on its own: it is the baseline. The <strong>Remaining Estimate</strong>, shown as
+<em>Time remaining</em>, is how much work is left now. Jira lowers it as people log work, and you can correct
+it by hand. Jira’s bulk change cannot edit either field, so for a whole sprint you set them one work
+item at a time, import a CSV, or use a table.</p>
+<p>Jira now calls issues <em>work items</em> and projects <em>spaces</em>; this article uses the new names. Whether to
+estimate in time at all, or in story points, is covered in <a href="/articles/story-points-vs-time-estimates/">story points vs. time
+estimates</a>.</p>
+<h2 id="what-each-field-means">What each field means<a class="anchor" href="#what-each-field-means" aria-label="Link to this section">#</a></h2>
+<p>Jira’s time tracking keeps three fields:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Field</th>
+<th style="text-align:left">Means</th>
+<th style="text-align:left">Set by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Original Estimate</strong></td>
+<td style="text-align:left">How long the work should take, as planned</td>
+<td style="text-align:left">Only someone editing it</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Remaining Estimate</strong></td>
+<td style="text-align:left">How much work is left now</td>
+<td style="text-align:left">Logging work, or someone editing it</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Time Spent</strong></td>
+<td style="text-align:left">All the work logged so far</td>
+<td style="text-align:left">Logging, editing or deleting work</td>
+</tr>
+</tbody>
+</table></div>
+<p>The original estimate is the plan; time spent plus the remaining estimate is the current forecast. The
+gap between the two tells you whether a work item is on plan, and comparing your estimate with the
+time actually taken is what Jira’s time tracking is for (<a href="https://support.atlassian.com/jira-software-cloud/docs/log-time-on-an-issue/">Atlassian’s
+guide</a>).</p>
+<p><strong>Where you see them.</strong> In a work item’s details, <strong>Original estimate</strong> is a field of its own, and the
+<strong>Time tracking</strong> field shows a bar with the time logged and the time remaining. Both belong to the
+Time tracking field: when they are missing, a Jira administrator has to show Time tracking in the
+field configuration (company-managed spaces) or add it to the work type (team-managed spaces)
+(<a href="https://support.atlassian.com/jira/kb/original-estimate-and-remaining-estimate-fields-not-visible-in-issue-view/">Atlassian’s
+guide</a>).</p>
+<p><strong>Units.</strong> Jira writes durations as <code>2w 4d 6h 45m</code>. By default a day is 8 hours and a week is 5 days
+(<a href="https://support.atlassian.com/jira-service-management-cloud/docs/log-time-on-an-issue/">Atlassian</a>);
+a Jira administrator can change both under <strong>Settings → Work items → Time Tracking</strong> (<a href="https://support.atlassian.com/jira-cloud-administration/docs/configure-time-tracking/">configure time
+tracking</a>). A
+number typed without a unit uses the default unit the administrator chose there.</p>
+<h2 id="how-the-remaining-estimate-changes">How the remaining estimate changes<a class="anchor" href="#how-the-remaining-estimate-changes" aria-label="Link to this section">#</a></h2>
+<p>To log work, open the work item and select the <strong>Time tracking</strong> field, or <strong>More actions (•••) → Log
+work</strong>. The <strong>Time tracking</strong> dialog has two fields:</p>
+<ul>
+<li><strong>Time spent</strong> — the work you are logging now;</li>
+<li><strong>Time remaining</strong> — what is left after it.</li>
+</ul>
+<p>As you type the time spent, Jira fills in Time remaining by subtracting it from the current remaining
+estimate: log <code>4h</code> on a work item with <code>1d 4h</code> remaining, and it proposes <code>1d</code>. You can overwrite the
+proposal before you save, and you can change Time remaining alone, without logging any time. The
+original estimate is only shown in that dialog, never changed: it is the record of the plan.</p>
+<p><strong>A worked example.</strong> A story is estimated at <code>3d</code>. After the first day the developer logs <code>1d</code>, and
+Jira proposes <code>2d</code> remaining. The work turns out bigger, so they set Time remaining to <code>3d</code>. Now the
+original estimate says 3d, time spent 1d and the remaining estimate 3d: the story will take about four
+days, one more than planned. Nobody touched the original estimate, which still says what the team
+thought at planning.</p>
+<p>Logging time needs the <strong>Work on work items</strong> permission in the space. Deleting a work log can add its
+time back to the remaining estimate, or you set a new value (<a href="https://support.atlassian.com/jira-software-cloud/docs/log-time-on-an-issue/">Atlassian’s
+guide</a>).</p>
+<h2 id="what-happens-when-you-change-the-original-estimate">What happens when you change the original estimate<a class="anchor" href="#what-happens-when-you-change-the-original-estimate" aria-label="Link to this section">#</a></h2>
+<p>Atlassian’s knowledge base describes the current behaviour: Time remaining follows the original
+estimate only until work is logged. After that, it is calculated from the logged time, and a new
+original estimate no longer moves it (<a href="https://support.atlassian.com/jira/kb/time-remaining-not-updating-after-changing-original-estimate-in-jira-cloud/">Atlassian’s
+article</a>).
+So when you re-estimate a work item that already has time logged, set Time remaining yourself, or Jira
+keeps the old figure.</p>
+<p>A team that wants the two kept in step can use the automation rule from the same knowledge base: it
+copies the original estimate into the remaining estimate whenever the original changes (<a href="https://support.atlassian.com/jira/kb/how-to-copy-original-estimate-to-remaining-estimate-when-original-estimate-is-modified-on-a-jira-issue/">the
+rule</a>).
+It does that even after work has been logged, overwriting what the team said was left, so it suits
+teams that do not log time.</p>
+<h2 id="which-estimate-the-board-uses">Which estimate the board uses<a class="anchor" href="#which-estimate-the-board-uses" aria-label="Link to this section">#</a></h2>
+<p><strong>Company-managed spaces.</strong> Next to the board’s name in the sidebar, select <strong>More actions (•••) →
+Board settings → Estimation</strong> (<a href="https://support.atlassian.com/jira-software-cloud/docs/configure-estimation-and-tracking/">Atlassian’s
+guide</a>).
+Two settings sit there, and changing them takes a space or board administrator:</p>
+<ul>
+<li><strong>Estimation method</strong> — what work is estimated and measured in: <em>Story points</em>, <em>Original time
+estimate</em> or <em>Issue count</em>. The board’s reports use it too; the burndown chart’s vertical axis is this
+statistic (<a href="https://support.atlassian.com/jira-software-cloud/docs/view-and-understand-the-burndown-chart/">burndown
+chart</a>).</li>
+<li><strong>Time tracking</strong> — a switch. When it is on, the board tracks the time spent against the time
+remaining, whatever the estimation method is. Atlassian notes that it is common to estimate one way
+and track progress another.</li>
+</ul>
+<p>A common combination is story points for planning and time tracking during the sprint. With time
+tracking on, the burndown also rolls sub-tasks’ remaining estimates up into their parent.</p>
+<p><strong>Team-managed spaces.</strong> Turn on <strong>Space settings → Features → Estimation</strong> and choose <strong>Time</strong>. Jira
+adds the Original estimate field to work items. Time tracking, which holds Time remaining, has to be
+added to the work types as well (<a href="https://support.atlassian.com/jira-software-cloud/docs/enable-estimation/">Atlassian’s
+guide</a>).</p>
+<h2 id="setting-both-for-a-whole-sprint-in-jira">Setting both for a whole sprint in Jira<a class="anchor" href="#setting-both-for-a-whole-sprint-in-jira" aria-label="Link to this section">#</a></h2>
+<p>Planning a sprint means putting time on twenty or thirty work items. Decide first what each one needs:</p>
+<ul>
+<li><strong>New work:</strong> set the original estimate. Nothing is logged yet, so the remaining estimate follows it.</li>
+<li><strong>Work carried over from the last sprint:</strong> leave the original estimate alone and set the remaining
+estimate to what is actually left. The original is the record of the plan, and carried-over work is
+exactly where that record matters.</li>
+<li><strong>Work that grew mid-sprint:</strong> change the remaining estimate, not the original.</li>
+</ul>
+<p>Then pick a way to enter them:</p>
+<ol>
+<li><strong>One work item at a time.</strong> In the backlog, select a work item and type its Original estimate, or
+open Time tracking and set Time remaining. Each value is saved as you enter it. It works, but a
+sprint is twenty or thirty of these, one panel at a time.</li>
+<li><strong>Bulk change: not possible.</strong> Atlassian lists <em>Time Tracking fields — Original Estimate, Remaining
+Estimate, Time Spent</em> among the fields bulk change cannot edit (<a href="https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues/">edit multiple work
+items</a>). Bulk change
+works for <a href="/articles/bulk-edit-story-points-in-jira/">story points</a>, not for time.</li>
+<li><strong>CSV import, by a Jira administrator.</strong> A CSV with a column mapped to <strong>Work Item Key</strong> updates the
+work items it names, and the importer takes Original Estimate and Remaining Estimate as a number of
+<strong>seconds</strong> (<a href="https://support.atlassian.com/jira-cloud-administration/docs/import-data-from-a-csv-file/">import data from a CSV
+file</a>):
+<code>3600</code> for 1h, <code>28800</code> for a default 1d, <code>144000</code> for a default 1w. It writes straight to Jira with
+no preview, and a key it does not find creates a new work item, so try it on a test space first.</li>
+<li><strong>An automation rule</strong> can keep the remaining estimate equal to the original, as above, but it does
+not estimate anything for you.</li>
+</ol>
+<h2 id="finding-gaps-with-jql">Finding gaps with JQL<a class="anchor" href="#finding-gaps-with-jql" aria-label="Link to this section">#</a></h2>
+<p>The time fields have their own JQL names and take durations such as <code>2d</code> or <code>4h</code> (<a href="https://support.atlassian.com/jira-software-cloud/docs/jql-fields/">JQL
+fields</a>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">You want</th>
+<th style="text-align:left">JQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Work in open sprints with no original estimate</td>
+<td style="text-align:left"><code>sprint in openSprints() AND originalEstimate is EMPTY</code></td>
+</tr>
+<tr>
+<td style="text-align:left">Work with more than two days left</td>
+<td style="text-align:left"><code>sprint in openSprints() AND remainingEstimate &gt; 2d</code></td>
+</tr>
+<tr>
+<td style="text-align:left">Nothing left, but not done</td>
+<td style="text-align:left"><code>sprint in openSprints() AND remainingEstimate = 0 AND statusCategory != Done</code></td>
+</tr>
+<tr>
+<td style="text-align:left">More time logged than originally estimated</td>
+<td style="text-align:left"><code>sprint in openSprints() AND workRatio &gt; 100</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>workRatio</code> is time spent as a percentage of the original estimate. JQL cannot compare two fields with
+each other, so there is no query for “more left than originally estimated”; <code>workRatio</code> is the closest.
+And JQL finds work items without adding up their estimates.</p>
+<h2 id="original-and-remaining-for-a-whole-sprint-in-one-table">Original and remaining for a whole sprint in one table<a class="anchor" href="#original-and-remaining-for-a-whole-sprint-in-one-table" aria-label="Link to this section">#</a></h2>
+<p><a href="/">Scope Planner</a> is a Jira Cloud app that loads a sprint, a backlog or any JQL into one table, with
+⏱ <strong>Original</strong> and ⏳ <strong>Remaining</strong> in every row, next to 🎯 Story Points. It is on the
+<a href="https://marketplace.atlassian.com/apps/2134578868?utm_source=dsplugins.dev&amp;utm_medium=referral&amp;utm_campaign=website&amp;utm_content=original-vs-remaining-estimate-in-jira">Atlassian Marketplace</a>, free for teams of up to 10 users and with a free trial for larger ones.</p>
+<figure class="doc-fig" id="figref-highlight-1-whole-sprint">
+  <a href="#fig-highlight-1-whole-sprint" aria-label="Open full size"><img src="/assets/shots/highlight-1-whole-sprint.webp" width="1120" height="765" loading="lazy" decoding="async" alt="Scope Planner: ⏱ Original and ⏳ Remaining in every row, next to 🎯 Story Points, and the totals of both above the table."></a>
+  <figcaption>Scope Planner: <b>⏱ Original</b> and <b>⏳ Remaining</b> in every row, next to 🎯 Story Points, and the totals of both above the table.</figcaption>
+</figure>
+<ul>
+<li><strong>Both fields, row by row.</strong> Type a Jira duration (<code>1d 2h 30m</code>, <code>1w</code>, <code>90m</code>) or a bare number in
+your time unit: hours by default, set in <strong>⚙️ Preferences</strong>. The app counts a day as 8 hours and a
+week as 5 days, Jira’s defaults.</li>
+<li><strong>One value on many rows.</strong> Tick rows and the bulk bar sets one Original or one Remaining on all of
+them, or clears a batch, after a confirmation. Jira’s bulk change cannot do this for time fields.</li>
+<li><strong>Totals as you go.</strong> Σ Original and Σ Remaining for the whole scope sit in the totals bar, next to
+the story points total.</li>
+<li><strong>Jira’s changes come in.</strong> A cell you have not typed shows what Jira holds now, re-read every 30
+seconds: when someone logs work and Jira lowers the remaining estimate, the cell follows. A cell you
+typed keeps your value.</li>
+<li><strong>Nothing reaches Jira until you decide.</strong> Edits land in a private draft. <strong>Sprint Preview</strong> shows
+each value next to what Jira holds now, and publishing writes Original and Remaining to Jira’s time
+tracking fields, with your own Jira permissions.</li>
+</ul>
+<figure class="doc-fig" id="figref-screenshot-1c-bulk">
+  <a href="#fig-screenshot-1c-bulk" aria-label="Open full size"><img src="/assets/shots/screenshot-1c-bulk.webp" width="1120" height="560" loading="lazy" decoding="async" alt="Tick rows and the bulk bar appears above the table: ⏱ Orig and ⏳ Rem set one value on every selected issue, and Delete Estimates ▾ clears a batch."></a>
+  <figcaption>Tick rows and the bulk bar appears above the table: <b>⏱ Orig</b> and <b>⏳ Rem</b> set one value on every selected issue, and <b>Delete Estimates ▾</b> clears a batch.</figcaption>
+</figure>
+<p>Estimating, drafts, totals and Sprint Preview are free; publishing the estimates to Jira is part of
+<strong>Pro</strong> — see <a href="/#pricing">Free and Pro</a>. The <a href="/guide/#editing-time-estimates-original--remaining">user
+guide</a> covers the time cells.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions<a class="anchor" href="#frequently-asked-questions" aria-label="Link to this section">#</a></h2>
+<h3 id="what-is-the-difference-between-original-estimate-and-remaining-estimate-in-jira">What is the difference between original estimate and remaining estimate in Jira?<a class="anchor" href="#what-is-the-difference-between-original-estimate-and-remaining-estimate-in-jira" aria-label="Link to this section">#</a></h3>
+<p>The original estimate is how long a work item was expected to take when it was planned, and logging
+work does not change it. The remaining estimate is how much is left now: Jira lowers it as people log
+time, and you can correct it by hand.</p>
+<h3 id="does-logging-work-change-the-original-estimate-in-jira">Does logging work change the original estimate in Jira?<a class="anchor" href="#does-logging-work-change-the-original-estimate-in-jira" aria-label="Link to this section">#</a></h3>
+<p>No. Logging work adds to Time Spent and lowers the remaining estimate. The original estimate stays as it
+was, so you can compare the plan with the time actually taken.</p>
+<h3 id="why-doesnt-the-remaining-estimate-change-when-i-change-the-original-estimate">Why doesn’t the remaining estimate change when I change the original estimate?<a class="anchor" href="#why-doesnt-the-remaining-estimate-change-when-i-change-the-original-estimate" aria-label="Link to this section">#</a></h3>
+<p>Once work has been logged on a work item, Jira calculates the remaining estimate from the logged time,
+and a new original estimate no longer moves it. Set Time remaining by hand in the Time tracking field,
+or use an automation rule that copies one into the other.</p>
+<h3 id="can-you-bulk-edit-the-original-or-remaining-estimate-in-jira">Can you bulk edit the original or remaining estimate in Jira?<a class="anchor" href="#can-you-bulk-edit-the-original-or-remaining-estimate-in-jira" aria-label="Link to this section">#</a></h3>
+<p>No. Atlassian lists Original Estimate, Remaining Estimate and Time Spent among the fields bulk change
+cannot edit. Set them one work item at a time, import a CSV with the values in seconds, or use an app
+that edits a whole sprint in a table.</p>
+<h3 id="how-do-i-change-the-remaining-estimate-without-logging-time">How do I change the remaining estimate without logging time?<a class="anchor" href="#how-do-i-change-the-remaining-estimate-without-logging-time" aria-label="Link to this section">#</a></h3>
+<p>Open the work item and select the Time tracking field. Leave Time spent empty, type the new value in
+Time remaining, and save.</p>
+<h3 id="how-many-hours-is-a-day-in-jira-time-tracking">How many hours is a day in Jira time tracking?<a class="anchor" href="#how-many-hours-is-a-day-in-jira-time-tracking" aria-label="Link to this section">#</a></h3>
+<p>Eight by default, and a week is five days. A Jira administrator can change both under Settings → Work
+items → Time Tracking.</p>
+
+        <aside class="related" aria-label="Related articles">
+          <p class="toc-title">Related articles</p>
+          <ul>
+            <li><a href="/articles/story-points-vs-time-estimates/">Story points vs. time estimates</a></li>
+            <li><a href="/articles/bulk-edit-story-points-in-jira/">Bulk-edit story points in Jira</a></li>
+          </ul>
+        </aside>
+        <p class="to-top"><a href="#main">Back to top ↑</a></p>
+      </article>
+    </div>
+    <div class="lightbox" id="fig-highlight-1-whole-sprint" role="dialog" aria-label="Scope Planner: ⏱ Original and ⏳ Remaining in every row, next to 🎯 Story Points, and the totals of both above the table.">
+      <a class="lb-backdrop" href="#figref-highlight-1-whole-sprint" tabindex="-1" aria-hidden="true"></a>
+      <figure>
+        <img src="/assets/shots/highlight-1-whole-sprint.webp" width="1120" height="765" loading="lazy" decoding="async" alt="Scope Planner: ⏱ Original and ⏳ Remaining in every row, next to 🎯 Story Points, and the totals of both above the table.">
+        <figcaption>Scope Planner: <b>⏱ Original</b> and <b>⏳ Remaining</b> in every row, next to 🎯 Story Points, and the totals of both above the table.</figcaption>
+        <a class="lb-close" href="#figref-highlight-1-whole-sprint" aria-label="Close">×</a>
+      </figure>
+    </div>
+    <div class="lightbox" id="fig-screenshot-1c-bulk" role="dialog" aria-label="Tick rows and the bulk bar appears above the table: ⏱ Orig and ⏳ Rem set one value on every selected issue, and Delete Estimates ▾ clears a batch.">
+      <a class="lb-backdrop" href="#figref-screenshot-1c-bulk" tabindex="-1" aria-hidden="true"></a>
+      <figure>
+        <img src="/assets/shots/screenshot-1c-bulk.webp" width="1120" height="560" loading="lazy" decoding="async" alt="Tick rows and the bulk bar appears above the table: ⏱ Orig and ⏳ Rem set one value on every selected issue, and Delete Estimates ▾ clears a batch.">
+        <figcaption>Tick rows and the bulk bar appears above the table: <b>⏱ Orig</b> and <b>⏳ Rem</b> set one value on every selected issue, and <b>Delete Estimates ▾</b> clears a batch.</figcaption>
+        <a class="lb-close" href="#figref-screenshot-1c-bulk" aria-label="Close">×</a>
+      </figure>
+    </div>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="/">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#0F172A"/>
+        <circle cx="32" cy="32" r="19" fill="#FBBF24" opacity=".2"/>
+        <g fill="#FBBF24"><circle cx="32" cy="32" r="11"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(0 32 32)"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(45 32 32)"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(90 32 32)"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(135 32 32)"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(180 32 32)"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(225 32 32)"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(270 32 32)"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(315 32 32)"/></g>
+      </svg>
+            <span>DSPlugins</span>
+          </a>
+          <p>Focused apps for Jira Cloud that keep your data where it already lives. Built on
+             Atlassian Forge — no external servers, no data egress, no tracking.</p>
+        </div>
+        <div>
+          <h2>Product</h2>
+          <a href="/">Scope Planner</a>
+          <a href="/guide/">User guide</a>
+          <a href="/articles/">Articles</a>
+          <a href="/#pricing">Free and Pro</a>
+          <a href="https://marketplace.atlassian.com/apps/2134578868?utm_source=dsplugins.dev&amp;utm_medium=referral&amp;utm_campaign=website&amp;utm_content=footer">Atlassian Marketplace</a>
+          <a href="https://www.youtube.com/watch?v=Fwu-1fwdugA" target="_blank" rel="noopener noreferrer">Demo video ↗</a>
+        </div>
+        <div>
+          <h2>Help</h2>
+          <a href="/support/">Support</a>
+          <a href="/about/">About DSPlugins</a>
+          <a href="mailto:support@dsplugins.dev">support@dsplugins.dev</a>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <a href="/privacy/">Privacy policy</a>
+          <a href="/terms/">Terms of use</a>
+        </div>
+      </div>
+      <div class="foot-base">
+        <p>&copy; 2026 DSPlugins &middot; This site sets no cookies and loads nothing from
+           anywhere else.</p>
+        <p class="fineprint">Scope Planner is a Jira Cloud app built on Atlassian Forge. Jira and
+           Atlassian are trademarks of Atlassian Pty Ltd, used here only to identify the platform the
+           app runs on.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

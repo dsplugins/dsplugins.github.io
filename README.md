@@ -169,7 +169,8 @@ wording, a `published` date, `related` articles (an unknown one fails the build)
 `figures`, which work like `GUIDE_FIGURES`. They stay out of the header; the landing page's *Articles*
 section, the footer and the sitemap link them. That section has four cards, a four-column grid, so the
 fifth article (*Story points in Jira*, 2026-11-18) is linked from its intro line instead of a card that
-would sit alone on a row. Editing one means changing its `_Last updated: …_`
+would sit alone on a row, and so is the sixth (*Original vs remaining estimate in Jira*, 2026-12-09).
+Editing one means changing its `_Last updated: …_`
 line too: that line feeds `dateModified` and `<lastmod>`. Every claim about Jira should link to
 Atlassian's documentation, and every claim about the app must match the user guide.
 
