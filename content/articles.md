@@ -16,3 +16,6 @@ they stop, and how to get a sprint estimated without opening every issue.
   reading the Velocity Chart, sprint completion rate, and turning it all into a planning number.
 - **[Velocity per assignee in Jira](/articles/velocity-per-assignee-in-jira/)** — how to get completed
   points per person when Jira has no such report, and why to be careful with the number.
+- **[Sprint capacity planning in Jira in 15 minutes](/articles/sprint-capacity-planning-in-jira/)** —
+  turning velocity into a number for the next sprint, adjusting it for days off, and checking each
+  person's load.
