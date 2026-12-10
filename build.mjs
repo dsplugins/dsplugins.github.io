@@ -151,7 +151,7 @@ const PAGES = [
     nav: false,
     title: 'Articles on Jira estimation and sprint planning | DSPlugins',
     description:
-      'Articles on estimating in Jira: story points, bulk editing, story points vs. hours, original vs. remaining estimate, sprint velocity and velocity per assignee.',
+      'Articles on estimating in Jira: story points, bulk editing, points vs. hours, original vs. remaining estimate, velocity, velocity per assignee and capacity.',
   },
   {
     src: 'articles/bulk-edit-story-points.md',
@@ -197,7 +197,7 @@ const PAGES = [
     title: 'How to Calculate Velocity in Jira: Formula & Example | DSPlugins',
     description:
       'How to calculate sprint velocity in Jira: the formula, a worked example, what the Velocity Chart counts, sprint completion rate and scope change.',
-    related: ['articles/velocity-per-assignee-in-jira', 'articles/story-points-vs-time-estimates'],
+    related: ['articles/sprint-capacity-planning-in-jira', 'articles/velocity-per-assignee-in-jira', 'articles/story-points-vs-time-estimates'],
     figures: [
       { section: 'planning-against-velocity-in-one-table', after: 'Auto-calculate', img: 'shots/screenshot-3b-velocity', w: 480, h: 200,
         caption: '<b>🚀 Target Velocity</b> <i>(Pro)</i>: <b>✨ Auto-calculate</b> averages the board’s last five completed sprints.' },
@@ -259,6 +259,24 @@ const PAGES = [
         caption: 'Scope Planner: <b>⏱ Original</b> and <b>⏳ Remaining</b> in every row, next to 🎯 Story Points, and the totals of both above the table.' },
       { section: 'original-and-remaining-for-a-whole-sprint-in-one-table', after: 'One value on many rows', img: 'shots/screenshot-1c-bulk', w: 1120, h: 560,
         caption: 'Tick rows and the bulk bar appears above the table: <b>⏱ Orig</b> and <b>⏳ Rem</b> set one value on every selected issue, and <b>Delete Estimates ▾</b> clears a batch.' },
+    ],
+  },
+  {
+    src: 'articles/sprint-capacity-planning-in-jira.md',
+    out: 'articles/sprint-capacity-planning-in-jira',
+    label: 'Sprint capacity planning in Jira',
+    eyebrow: 'Articles',
+    nav: false,
+    published: '2026-12-10',
+    // Promotion plan v2, article 6 (scope-planner docs/SEO.md, "Порядок работ"): the query is
+    // "jira sprint capacity planning", which Search Console already showed; it leads to Workload and target velocity (Pro).
+    title: 'Sprint Capacity Planning in Jira in 15 Minutes | DSPlugins',
+    description:
+      'Sprint capacity planning in Jira: turn velocity into capacity for the next sprint, adjust for days off, fill the sprint and check each person\'s load.',
+    related: ['articles/sprint-velocity-in-jira', 'articles/velocity-per-assignee-in-jira'],
+    figures: [
+      { section: 'capacity-planning-in-one-table', after: 'load, flagged', img: 'shots/highlight-3-spot-overload', w: 1120, h: 560,
+        caption: 'Scope Planner: 90 story points against a target of 83.4, in red, and the <b>Workload</b> tab <i>(Pro)</i> with ⚠ on the one person above 1.5× the average.' },
     ],
   },
 ];

@@ -169,14 +169,15 @@ wording, a `published` date, `related` articles (an unknown one fails the build)
 `figures`, which work like `GUIDE_FIGURES`. They stay out of the header; the landing page's *Articles*
 section, the footer and the sitemap link them. That section has four cards, a four-column grid, so the
 fifth article (*Story points in Jira*, 2026-11-18) is linked from its intro line instead of a card that
-would sit alone on a row, and so is the sixth (*Original vs remaining estimate in Jira*, 2026-12-09).
+would sit alone on a row, and so are the sixth (*Original vs remaining estimate in Jira*, 2026-12-09)
+and the seventh (*Sprint capacity planning in Jira*, 2026-12-10).
 Editing one means changing its `_Last updated: …_`
 line too: that line feeds `dateModified` and `<lastmod>`. Every claim about Jira should link to
 Atlassian's documentation, and every claim about the app must match the user guide.
 
-Links to `scrum-poker.dev` stay inside page text: six so far, two in *Story points vs. time
-estimates*, one in *Sprint velocity*, two in *Story points in Jira* and, since 2026-11-20, one on
-*About*, which says we run it (the owner allowed linking the two products openly on 2026-11-16). The two sites have one owner,
+Links to `scrum-poker.dev` stay inside page text: seven so far, two in *Story points vs. time
+estimates*, one in *Sprint velocity*, two in *Story points in Jira*, one in *Sprint capacity
+planning* (2026-12-10) and, since 2026-11-20, one on *About*, which says we run it (the owner allowed linking the two products openly on 2026-11-16). The two sites have one owner,
 so a link in the layout would
 reach every page and read as the link scheme Google's spam policy describes.
 
