@@ -151,7 +151,7 @@ const PAGES = [
     nav: false,
     title: 'Articles on Jira estimation and sprint planning | DSPlugins',
     description:
-      'Articles on estimating in Jira: story points, bulk editing, points vs. hours, original vs. remaining estimate, velocity, velocity per assignee and capacity.',
+      'Articles on Jira estimation: story points, planning poker, bulk editing, points vs. hours, original vs. remaining, velocity, velocity per assignee, capacity.',
   },
   {
     src: 'articles/bulk-edit-story-points.md',
@@ -163,7 +163,7 @@ const PAGES = [
     title: 'How to Bulk Edit Story Points in Jira: 4 Ways | DSPlugins',
     description:
       'Set story points on many Jira issues at once: bulk change for one shared value, CSV import or a table for different values, with the permissions and limits.',
-    related: ['articles/story-points-in-jira', 'articles/story-points-vs-time-estimates'],
+    related: ['articles/planning-poker-to-jira', 'articles/story-points-in-jira', 'articles/story-points-vs-time-estimates'],
     figures: [
       { section: 'option-4-the-whole-sprint-in-one-table', img: 'shots/highlight-1-whole-sprint', w: 1120, h: 765,
         caption: 'Scope Planner: one row per issue, with 🎯 Story Points, ⏱ Original and ⏳ Remaining on the right and the totals above the table.' },
@@ -235,7 +235,7 @@ const PAGES = [
     title: 'Story Points in Jira: What They Are, How to Add Them | DSPlugins',
     description:
       'Story points in Jira: what they are, how to turn estimation on, add points to work items, fix a missing Story Points field and find them with JQL.',
-    related: ['articles/bulk-edit-story-points-in-jira', 'articles/story-points-vs-time-estimates'],
+    related: ['articles/planning-poker-to-jira', 'articles/bulk-edit-story-points-in-jira', 'articles/story-points-vs-time-estimates'],
     figures: [
       { section: 'estimating-a-whole-sprints-story-points-at-once', after: 'Detect Fields', img: 'guide/admin-detect', w: 790, h: 640,
         caption: 'Scope Planner’s admin page after <b>🔍 Detect Fields</b>: on this test site two fields could hold story points, so the app asks which one to use.' },
@@ -277,6 +277,24 @@ const PAGES = [
     figures: [
       { section: 'capacity-planning-in-one-table', after: 'load, flagged', img: 'shots/highlight-3-spot-overload', w: 1120, h: 560,
         caption: 'Scope Planner: 90 story points against a target of 83.4, in red, and the <b>Workload</b> tab <i>(Pro)</i> with ⚠ on the one person above 1.5× the average.' },
+    ],
+  },
+  {
+    src: 'articles/planning-poker-to-jira.md',
+    out: 'articles/planning-poker-to-jira',
+    label: 'From planning poker to Jira',
+    eyebrow: 'Articles',
+    nav: false,
+    published: '2026-12-11',
+    // Promotion plan v2, article 7 (scope-planner docs/SEO.md, "Порядок работ"): getting planning poker
+    // estimates into Jira, the bridge with scrum-poker.dev; it leads to drafts, Sprint Preview and publishing (Pro).
+    title: 'Planning Poker to Jira: Getting Estimates into Issues | DSPlugins',
+    description:
+      'How to get planning poker estimates into Jira: settle the field first, record each agreed number before the next issue, and check the total at the end.',
+    related: ['articles/bulk-edit-story-points-in-jira', 'articles/sprint-capacity-planning-in-jira'],
+    figures: [
+      { section: 'faster-one-draft-one-publish', after: 'Review, then publish', img: 'shots/highlight-2-review-before-jira', w: 1120, h: 650,
+        caption: '<b>🚀 Sprint Preview</b> after a session: eight agreed numbers, six new to Jira and two that replace what it holds, each with a tick box, before <b>✅ Apply Estimates to Jira</b> <i>(Pro)</i>.' },
     ],
   },
 ];

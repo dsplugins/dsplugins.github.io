@@ -7,6 +7,8 @@ they stop, and how to get a sprint estimated without opening every issue.
   work items, and what to check when the field is missing.
 - **[How to bulk-edit story points in Jira](/articles/bulk-edit-story-points-in-jira/)** — bulk
   change for one shared value, the issue view for one at a time, and a table for a whole sprint.
+- **[From planning poker to Jira](/articles/planning-poker-to-jira/)** — what to settle before the
+  session, how to record each agreed number, and the ways to get the numbers into the issues.
 - **[Story points vs. time estimates in Jira](/articles/story-points-vs-time-estimates/)** — what
   each field is for, which one the board reads, and how to pick a scale.
 - **[Original vs remaining estimate in Jira](/articles/original-vs-remaining-estimate-in-jira/)** —
