@@ -22,7 +22,7 @@
 
 ## Articles
 
-- [Articles on Jira estimation and sprint planning](https://dsplugins.dev/articles/): Articles on estimating in Jira: story points, bulk editing, points vs. hours, original vs. remaining estimate, velocity, velocity per assignee and capacity.
+- [Articles on Jira estimation and sprint planning](https://dsplugins.dev/articles/): Articles on Jira estimation: story points, planning poker, bulk editing, points vs. hours, original vs. remaining, velocity, velocity per assignee, capacity.
 - [How to Bulk Edit Story Points in Jira: 4 Ways](https://dsplugins.dev/articles/bulk-edit-story-points-in-jira/): Set story points on many Jira issues at once: bulk change for one shared value, CSV import or a table for different values, with the permissions and limits.
 - [Story Points vs Hours in Jira: Which to Use](https://dsplugins.dev/articles/story-points-vs-time-estimates/): Story points or hours in Jira: what Story Points, Original and Remaining Estimate are for, which field the board reads, and whether a point equals hours.
 - [How to Calculate Velocity in Jira: Formula & Example](https://dsplugins.dev/articles/sprint-velocity-in-jira/): How to calculate sprint velocity in Jira: the formula, a worked example, what the Velocity Chart counts, sprint completion rate and scope change.
@@ -30,6 +30,7 @@
 - [Story Points in Jira: What They Are, How to Add Them](https://dsplugins.dev/articles/story-points-in-jira/): Story points in Jira: what they are, how to turn estimation on, add points to work items, fix a missing Story Points field and find them with JQL.
 - [Original vs Remaining Estimate in Jira: How to Set Both](https://dsplugins.dev/articles/original-vs-remaining-estimate-in-jira/): Original vs remaining estimate in Jira: what each field means, how logging work changes them, why bulk change can't edit them, and how to set both for a sprint.
 - [Sprint Capacity Planning in Jira in 15 Minutes](https://dsplugins.dev/articles/sprint-capacity-planning-in-jira/): Sprint capacity planning in Jira: turn velocity into capacity for the next sprint, adjust for days off, fill the sprint and check each person's load.
+- [Planning Poker to Jira: Getting Estimates into Issues](https://dsplugins.dev/articles/planning-poker-to-jira/): How to get planning poker estimates into Jira: settle the field first, record each agreed number before the next issue, and check the total at the end.
 
 ## Related
 
