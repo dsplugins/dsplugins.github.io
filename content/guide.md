@@ -48,15 +48,15 @@ also a separate **admin configuration page** (see §3) for Jira administrators.
 
 Until a Story Points field is configured, every user sees an **onboarding banner** explaining
 that setup is needed. Admins see inline steps; other users are told exactly what to pass on: *Ask a
-Jira admin to open Scope Planner's settings (⚙️ → Apps → Scope Planner) and click Detect Fields — it
-takes a minute.*
+Jira admin to open Scope Planner's settings (Apps → Scope Planner in Jira's left sidebar) and click
+Detect Fields — it takes a minute.*
 
 If the app cannot load its settings at all — a network or service hiccup — it says exactly that on
 its own screen and offers **Retry**, instead of claiming the app is unconfigured. Your drafts and
 settings are untouched while that screen is up.
 
-Open the admin page (the ⚙️ Preferences panel inside the app shows admins a direct link with
-step-by-step navigation), then:
+Open the admin page: in Jira's left sidebar, **Apps** → **Scope Planner** (under *Your apps*). The
+⚙️ Preferences panel inside the app also shows admins a direct link to it. Then:
 
 1. **✨ Auto-detect Field Mappings** — click **🔍 Detect Fields**. The app scans your Jira
    instance's fields and suggests mappings for each role. When several fields match, a dropdown
