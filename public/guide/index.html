@@ -206,7 +206,7 @@ in Jira on every row.</li>
 only if your team estimates in T-shirt sizes. A dropdown needs the six sizes as its options,
 spelled exactly <code>XS</code>, <code>S</code>, <code>M</code>, <code>L</code>, <code>XL</code>, <code>XXL</code>: Jira refuses any value that is not one of a
 dropdown’s options. The numeric SP field cannot be reused for this.</li>
-<li><strong>Original / Remaining Estimate fields</strong> — default to Jira’s built-in time-tracking
+<li><strong>Original / Remaining Estimate fields</strong> — left empty, they are Jira’s built-in time-tracking
 fields; only change these if your site uses custom ones.</li>
 <li><strong>Start Date / Team / Sprint fields</strong> (optional) — enable the corresponding table columns.</li>
 </ul>
@@ -394,8 +394,8 @@ Workload adds the bar, the avatar and the overload comparison.</p>
   <figcaption><b>⚙️ Columns</b>: <i>Visible</i> and <i>CSV</i> are separate checkboxes for every column.</figcaption>
 </figure>
 <p>Choices are saved <strong>per user</strong> and persist across sessions. Columns whose Jira field isn’t
-configured (Team, Sprint, Start Date, and the estimation columns) don’t appear in the menu at
-all until an admin maps the field.</p>
+configured (Team, Sprint, Start Date, Story Points) don’t appear in the menu at all until an admin
+maps the field.</p>
 <hr>
 <h2 id="9-drafts-private-team-and-the-lifecycle-between-them">9. Drafts: private, team, and the lifecycle between them<a class="anchor" href="#9-drafts-private-team-and-the-lifecycle-between-them" aria-label="Link to this section">#</a></h2>
 <p><strong>Two sentences, and the rest of this section follows from them:</strong></p>
@@ -457,6 +457,14 @@ thrown away.</p>
 <tr>
 <td style="text-align:left">N rows · M values differ from Jira</td>
 <td style="text-align:left">How many rows of the copy on screen differ from <strong>Jira now</strong>, and how many cells — exactly the highlighted ones. <strong>0 rows differ from Jira</strong> while a draft exists and nothing in it differs; no chip when there is no draft and nothing differs</td>
+</tr>
+<tr>
+<td style="text-align:left">✓ saved just now</td>
+<td style="text-align:left">Your draft is stored, with everything you see in it</td>
+</tr>
+<tr>
+<td style="text-align:left">Not saved</td>
+<td style="text-align:left">The last save did not go through, usually because the connection dropped. What you typed since is on this screen only: keep the window open. Your next change sends it again</td>
 </tr>
 <tr>
 <td style="text-align:left">Updated by <em>name</em> · 2m ago</td>
@@ -749,7 +757,10 @@ yourself in Jira.</li>
 message, listed once per distinct reason with the issues it affected, so a single misconfiguration
 reads as one problem rather than one line per row. Hovering the ❌ on a row shows the same text.
 On <strong>partial failure</strong> (a permissions issue, a workflow restriction, a deleted issue) nothing is
-lost: every draft stays alive, and a <strong>Retry</strong> button re-attempts just the failed issues.</p>
+lost: every draft stays alive, and a <strong>Retry</strong> button re-attempts just the failed issues. You can go on
+estimating in the meantime: what you add after the publish stays in the draft. If you change the
+estimate of a failed issue, publish it with <strong>🚀 Apply Estimates to Jira</strong> — Retry would send the old
+one, so it is no longer offered.</p>
 <figure class="doc-fig" id="figref-publish-result">
   <a href="#fig-publish-result" aria-label="Open full size"><img src="/assets/guide/publish-result.webp" width="1120" height="215" loading="lazy" decoding="async" alt="After a publish: ✅ 8 succeeded, and every row now matches Jira."></a>
   <figcaption>After a publish: <b>✅ 8 succeeded</b>, and every row now matches Jira.</figcaption>
@@ -771,7 +782,9 @@ preferences on your site, and stops counting once it has asked.</p>
 <p>If you publish only <strong>some</strong> rows, there is <strong>no box</strong>: the draft stays, with the rows you left out,
 and nothing you did not publish can be deleted from this screen. A draft is only ever deleted
 because you asked — this box, <strong>🗑 Delete</strong>, or the draft’s expiry. On a <strong>partial failure nothing
-closes at all</strong> — the draft has to still be there for Retry to finish the job.</p>
+closes at all</strong> — the draft has to still be there for Retry to finish the job. And if new estimates
+come into the draft after you press Apply — yours, or a teammate’s merged into the team draft — it
+stays, with them in it, and the result says so.</p>
 <p>When a publish does delete the draft, your estimates are not lost — they are in Jira, and
 <strong>📋 Copy Last Published</strong> in Sprint Preview pulls them back into a fresh draft. Two things do not
 come back: the draft’s <strong>name</strong>, and, once the published record expires with the drafts (§3), the
@@ -891,6 +904,18 @@ Atlassian’s notification and is provided on a reasonable-efforts basis — see
 <tr>
 <td style="text-align:left">“Narrow your JQL” warning</td>
 <td style="text-align:left">Scope exceeded 1,000 issues; auto-load stopped — refine the query</td>
+</tr>
+<tr>
+<td style="text-align:left"><em>“In “…”, which you left: …”</em> above the table</td>
+<td style="text-align:left">Something you started in another scope — a save, a share, a publish — did not finish after you had moved on. The message names that scope and what did not happen; open it again and repeat the step. The scope on your screen is not affected</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Not saved</strong> in the toolbar, and a message above the table</td>
+<td style="text-align:left">The last save did not go through — most often the connection dropped, and the message gives the reason in brackets. Nothing on screen is lost: keep the window open, and once you are back online change any value; that sends everything typed since</td>
+</tr>
+<tr>
+<td style="text-align:left">✕ did not close the window, and there is a message above the table</td>
+<td style="text-align:left">Your last change could not be saved, so the window stayed for you to see why. Try again, or press ✕ once more to close without that change</td>
 </tr>
 <tr>
 <td style="text-align:left">Publish partially failed</td>

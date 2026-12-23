@@ -73,7 +73,7 @@ Open the admin page: in Jira's left sidebar, **Apps** → **Scope Planner** (und
      only if your team estimates in T-shirt sizes. A dropdown needs the six sizes as its options,
      spelled exactly `XS`, `S`, `M`, `L`, `XL`, `XXL`: Jira refuses any value that is not one of a
      dropdown's options. The numeric SP field cannot be reused for this.
-   - **Original / Remaining Estimate fields** — default to Jira's built-in time-tracking
+   - **Original / Remaining Estimate fields** — left empty, they are Jira's built-in time-tracking
      fields; only change these if your site uses custom ones.
    - **Start Date / Team / Sprint fields** (optional) — enable the corresponding table columns.
 3. **Default Estimation Scales** — what people see before they choose for themselves: a Story
@@ -243,8 +243,8 @@ The **⚙️ Columns** menu has two independent checkboxes per column:
 - **CSV** — include/exclude the column in CSV exports.
 
 Choices are saved **per user** and persist across sessions. Columns whose Jira field isn't
-configured (Team, Sprint, Start Date, and the estimation columns) don't appear in the menu at
-all until an admin maps the field.
+configured (Team, Sprint, Start Date, Story Points) don't appear in the menu at all until an admin
+maps the field.
 
 ---
 
@@ -278,6 +278,8 @@ Beside it, the toolbar describes **only the copy on screen**:
 | Chip | Meaning |
 | :-- | :-- |
 | N rows · M values differ from Jira | How many rows of the copy on screen differ from **Jira now**, and how many cells — exactly the highlighted ones. **0 rows differ from Jira** while a draft exists and nothing in it differs; no chip when there is no draft and nothing differs |
+| ✓ saved just now | Your draft is stored, with everything you see in it |
+| Not saved | The last save did not go through, usually because the connection dropped. What you typed since is on this screen only: keep the window open. Your next change sends it again |
 | Updated by *name* · 2m ago | *(while reading the team draft)* who last wrote it, and when — *Updated by you* if it was you |
 
 The **other** copy is announced by the buttons that act on it, not by a chip:
@@ -520,7 +522,10 @@ The result screen reports per-issue success/failure **and why each failure happe
 message, listed once per distinct reason with the issues it affected, so a single misconfiguration
 reads as one problem rather than one line per row. Hovering the ❌ on a row shows the same text.
 On **partial failure** (a permissions issue, a workflow restriction, a deleted issue) nothing is
-lost: every draft stays alive, and a **Retry** button re-attempts just the failed issues.
+lost: every draft stays alive, and a **Retry** button re-attempts just the failed issues. You can go on
+estimating in the meantime: what you add after the publish stays in the draft. If you change the
+estimate of a failed issue, publish it with **🚀 Apply Estimates to Jira** — Retry would send the old
+one, so it is no longer offered.
 
 ⚠️ **Read the reason before pressing Retry.** If the cause is configuration — a field that isn't on
 the issue's edit screen, say — retrying produces exactly the same result until an admin fixes it.
@@ -543,7 +548,9 @@ preferences on your site, and stops counting once it has asked.
 If you publish only **some** rows, there is **no box**: the draft stays, with the rows you left out,
 and nothing you did not publish can be deleted from this screen. A draft is only ever deleted
 because you asked — this box, **🗑 Delete**, or the draft's expiry. On a **partial failure nothing
-closes at all** — the draft has to still be there for Retry to finish the job.
+closes at all** — the draft has to still be there for Retry to finish the job. And if new estimates
+come into the draft after you press Apply — yours, or a teammate's merged into the team draft — it
+stays, with them in it, and the result says so.
 
 When a publish does delete the draft, your estimates are not lost — they are in Jira, and
 **📋 Copy Last Published** in Sprint Preview pulls them back into a fresh draft. Two things do not
@@ -628,6 +635,9 @@ server call to withhold, and the underlying data is issue data you can already s
 | *"This board estimates on a different field"* | The board (**Board settings → Estimation**) uses another field than the Story Points field Scope Planner is set to, so the column looks empty and what you publish does not count toward the board's velocity. An admin makes one match the other — or dismisses the warning if the difference is intended |
 | T-Shirt scale greyed out in Preferences | No T-shirt field mapped by the admin |
 | "Narrow your JQL" warning | Scope exceeded 1,000 issues; auto-load stopped — refine the query |
+| *"In “…”, which you left: …"* above the table | Something you started in another scope — a save, a share, a publish — did not finish after you had moved on. The message names that scope and what did not happen; open it again and repeat the step. The scope on your screen is not affected |
+| **Not saved** in the toolbar, and a message above the table | The last save did not go through — most often the connection dropped, and the message gives the reason in brackets. Nothing on screen is lost: keep the window open, and once you are back online change any value; that sends everything typed since |
+| ✕ did not close the window, and there is a message above the table | Your last change could not be saved, so the window stayed for you to see why. Try again, or press ✕ once more to close without that change |
 | Publish partially failed | Read the reason in the result banner (or hover the ❌), fix the cause (permissions, workflow, a field missing from the issue's edit screen), then press Retry |
 | "Jira will not accept" warning before publishing | The T-shirt field isn't on the edit screen for those issue types — an admin has to add it; the rest of the publish is unaffected |
 | Auto-calculate velocity disabled | Open the app from a board or sprint (it needs board context) |
