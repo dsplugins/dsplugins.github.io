@@ -209,8 +209,9 @@ appears above the table. For each of SP / Original / Remaining you can:
   Story Points*, *Clear ⏱ Original* or *Clear ⏳ Remaining*. Each cell then shows what Jira holds
   again, exactly as ↺ does for one cell (§5).
 
-Each bulk action asks for confirmation before applying. Bulk-apply also works on rows whose
-inline cell is disabled (e.g. issue types without the SP field) — useful for pre-staging values.
+Each bulk action asks for confirmation before applying. Rows whose issue type cannot hold the field are
+skipped, and the confirmation says how many: their own cells are disabled for the same reason (§3). The
+Story Points box takes a number; a T-shirt size is picked in the cell itself.
 
 ---
 

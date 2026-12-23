@@ -347,8 +347,9 @@ appears above the table. For each of SP / Original / Remaining you can:</p>
 Story Points</em>, <em>Clear ⏱ Original</em> or <em>Clear ⏳ Remaining</em>. Each cell then shows what Jira holds
 again, exactly as ↺ does for one cell (§5).</li>
 </ul>
-<p>Each bulk action asks for confirmation before applying. Bulk-apply also works on rows whose
-inline cell is disabled (e.g. issue types without the SP field) — useful for pre-staging values.</p>
+<p>Each bulk action asks for confirmation before applying. Rows whose issue type cannot hold the field are
+skipped, and the confirmation says how many: their own cells are disabled for the same reason (§3). The
+Story Points box takes a number; a T-shirt size is picked in the cell itself.</p>
 <figure class="doc-fig" id="figref-screenshot-1c-bulk">
   <a href="#fig-screenshot-1c-bulk" aria-label="Open full size"><img src="/assets/shots/screenshot-1c-bulk.webp" width="1120" height="560" loading="lazy" decoding="async" alt="Tick rows and the bulk bar appears above the table: apply one value to every selected issue, or clear a batch."></a>
   <figcaption>Tick rows and the bulk bar appears above the table: apply one value to every selected issue, or clear a batch.</figcaption>
