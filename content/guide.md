@@ -642,7 +642,7 @@ server call to withhold, and the underlying data is issue data you can already s
 | ✕ did not close the window, and there is a message above the table | Your last change could not be saved, so the window stayed for you to see why. Try again, or press ✕ once more to close without that change |
 | Publish partially failed | Read the reason in the result banner (or hover the ❌), fix the cause (permissions, workflow, a field missing from the issue's edit screen), then press Retry |
 | "Jira will not accept" warning before publishing | The T-shirt field isn't on the edit screen for those issue types — an admin has to add it; the rest of the publish is unaffected |
-| Auto-calculate velocity disabled | Open the app from a board or sprint (it needs board context) |
+| *"Auto-calculate is only available from a board or sprint view"* | The app was opened in a project that has no board, so there are no finished sprints to count. Open it from a board or a sprint |
 | Publish button shows upgrade dialog | No active license — publishing is a Pro feature. A *trial* publishes normally; if you're on a trial and still see this, the license state didn't reach the app — reload |
 
 ---
