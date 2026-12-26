@@ -4,10 +4,12 @@
  *
  *   node shots.mjs /path/to/scope-planner      (or SCOPE_PLANNER_PATH=… node shots.mjs)
  *
- * Two sets. The landing page's (assets/static/shots/) come straight from the app repo's listing
+ * Three sets. The landing page's (assets/static/shots/) come straight from the app repo's listing
  * captures, region for region. The user guide's (assets/static/guide/) are closer crops of the
  * same captures plus three this repo takes itself with guide-capture.mjs (the admin page, Detect
  * Fields, the Scope Builder — into the gitignored .work/raw/); build.mjs places them in the guide.
+ * The articles' (assets/static/pitch/) are small readable pieces of the listing captures, one beside
+ * each article's paragraph about the app (`pitch` in build.mjs).
  *
  * The app repo's listing pipeline (scripts/listing-assets/) captures the live demo board at 2×
  * into the gitignored `.work/raw/`, and `specs.json` names the region of each capture that its
@@ -31,6 +33,7 @@ const SPECS = join(APP, 'scripts', 'listing-assets', 'specs.json');
 const RAW = join(APP, 'scripts', 'listing-assets', '.work', 'raw');
 const OUT = join(ROOT, 'assets', 'static', 'shots');
 const GUIDE_OUT = join(ROOT, 'assets', 'static', 'guide');
+const PITCH_OUT = join(ROOT, 'assets', 'static', 'pitch');
 const SITE_RAW = join(ROOT, '.work', 'raw');
 const SCALE = 2; // the raw captures are taken at deviceScaleFactor 2; spec regions are CSS px
 
@@ -85,6 +88,19 @@ const GUIDE = [
   ] },
 ];
 
+/** The articles' pictures, in the same terms. Shown at about their CSS size, so the text stays readable. */
+const PITCH = [
+  { name: 'bulk', src: 'listing:raw/1c-bulk', region: { x: 1125, y: 412, w: 340, h: 202 } },
+  { name: 'estimates', src: 'listing:raw/2b-draft', region: { x: 1125, y: 412, w: 340, h: 202 } },
+  // The sprint's total right above the people: two crops with nothing between them.
+  { name: 'load', gap: 0, parts: [
+    { src: 'listing:raw/h3-workload', region: { x: 616, y: 294, w: 270, h: 36 } },
+    { src: 'listing:raw/h3-workload', region: { x: 1206, y: 583, w: 270, h: 152 } },
+  ] },
+  { name: 'picker', src: 'listing:raw/h1-table', region: { x: 1050, y: 770, w: 278, h: 154 } },
+  { name: 'preview', src: 'listing:raw/h2-preview', region: { x: 1117, y: 392, w: 340, h: 193 } },
+];
+
 if (!existsSync(SPECS) || !existsSync(RAW)) {
   console.error(`✗ No listing captures under ${APP}`);
   console.error('  usage: node shots.mjs /path/to/scope-planner — after its scripts/listing-assets/ capture');
@@ -109,7 +125,6 @@ for (const name of WANT) {
   console.log(`✓ ${name}.webp — ${w}×${h} CSS px, ${Math.round(statSync(out).size / 1024)} KB`);
 }
 
-mkdirSync(GUIDE_OUT, { recursive: true });
 const capture = (name, src) => {
   const [where, file] = src.split(':');
   const path = where === 'site' ? join(SITE_RAW, `${file}.png`) : join(APP, 'scripts', 'listing-assets', '.work', `${file}.png`);
@@ -122,21 +137,26 @@ const capture = (name, src) => {
 const cropArgs = (path, { x, y, w, h }) => [path, '-crop', `${w * SCALE}x${h * SCALE}+${x * SCALE}+${y * SCALE}`, '+repage'];
 const WEBP = ['-strip', '-define', 'webp:lossless=true', '-define', 'webp:method=6'];
 
-for (const { name, src, region, parts } of GUIDE) {
-  const out = join(GUIDE_OUT, `${name}.webp`);
+const cut = (set, dir, { name, src, region, parts, gap = 24 }) => {
+  const out = join(dir, `${name}.webp`);
   if (parts) {
-    // Each crop in its own group, a white 24px (CSS) band between them, stacked top to bottom.
+    // Each crop in its own group, a white band (24px CSS, or `gap`) between them, stacked top to bottom.
     const w = parts[0].region.w;
     const args = [];
     parts.forEach((part, i) => {
-      if (i) args.push('(', '-size', `${w * SCALE}x${24 * SCALE}`, 'xc:white', ')');
+      if (i && gap) args.push('(', '-size', `${w * SCALE}x${gap * SCALE}`, 'xc:white', ')');
       args.push('(', ...cropArgs(capture(name, part.src), part.region), ')');
     });
     execFileSync('convert', [...args, '-append', ...WEBP, out]);
-    const h = parts.reduce((sum, part) => sum + part.region.h, 24 * (parts.length - 1));
-    console.log(`✓ guide/${name}.webp — ${w}×${h} CSS px (${parts.length} stacked), ${Math.round(statSync(out).size / 1024)} KB`);
+    const h = parts.reduce((sum, part) => sum + part.region.h, gap * (parts.length - 1));
+    console.log(`✓ ${set}/${name}.webp — ${w}×${h} CSS px (${parts.length} stacked), ${Math.round(statSync(out).size / 1024)} KB`);
   } else {
     execFileSync('convert', [...cropArgs(capture(name, src), region), ...WEBP, out]);
-    console.log(`✓ guide/${name}.webp — ${region.w}×${region.h} CSS px, ${Math.round(statSync(out).size / 1024)} KB`);
+    console.log(`✓ ${set}/${name}.webp — ${region.w}×${region.h} CSS px, ${Math.round(statSync(out).size / 1024)} KB`);
   }
+};
+
+for (const [set, dir, crops] of [['guide', GUIDE_OUT, GUIDE], ['pitch', PITCH_OUT, PITCH]]) {
+  mkdirSync(dir, { recursive: true });
+  for (const crop of crops) cut(set, dir, crop);
 }

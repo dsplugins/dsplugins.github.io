@@ -149,7 +149,7 @@ And JQL finds work items without adding up their estimates.
 
 [Scope Planner](/) is a Jira Cloud app that loads a sprint, a backlog or any JQL into one table, with
 ⏱ **Original** and ⏳ **Remaining** in every row, next to 🎯 Story Points. It is on the
-[Atlassian Marketplace](https://marketplace.atlassian.com/apps/2134578868?utm_source=dsplugins.dev&utm_medium=referral&utm_campaign=website&utm_content=original-vs-remaining-estimate-in-jira), free for teams of up to 10 users and with a free trial for larger ones.
+[Atlassian Marketplace](https://marketplace.atlassian.com/apps/2134578868?utm_source=dsplugins.dev&utm_medium=referral&utm_campaign=website&utm_content=original-vs-remaining-estimate-in-jira), free for Jira sites of up to 10 users and with a free trial for larger ones.
 
 - **Both fields, row by row.** Type a Jira duration (`1d 2h 30m`, `1w`, `90m`) or a bare number in
   your time unit: hours by default, set in **⚙️ Preferences**. The app counts a day as 8 hours and a

@@ -250,10 +250,22 @@ header.site {
   text-decoration: none;
 }
 .brand .mark {
+  flex: none;
   width: 30px;
   height: 30px;
   border-radius: 8px;
   box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14);
+}
+header .brand .mark { width: 34px; height: 34px; }
+/* The name, and under it what the thing is: most visitors arrive on an article from a search and
+   have never heard of either name. */
+.brand-text { display: grid; line-height: 1.2; white-space: nowrap; }
+.brand-text b { font-weight: 750; }
+.brand-text small {
+  color: rgb(255 255 255 / 0.74);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 .nav {
@@ -271,9 +283,9 @@ header.site {
   transition: color 0.15s, background-color 0.15s;
 }
 .nav a:hover { color: #fff; background: rgb(255 255 255 / 0.08); }
-.nav a[aria-current="page"] { color: #fff; background: rgb(255 255 255 / 0.13); }
+.nav a[aria-current] { color: #fff; background: rgb(255 255 255 / 0.13); }
 
-.header-cta.btn { background: #fff; color: var(--hero-1); margin-left: 0.5rem; }
+.header-cta.btn { gap: 0.28em; background: #fff; color: var(--hero-1); margin-left: 0.5rem; }
 .header-cta.btn:hover { background: #e0e7ff; }
 
 .menu { display: none; margin-left: auto; }
@@ -325,12 +337,25 @@ header.site {
   text-decoration: none;
 }
 .menu nav a:last-child { border-bottom: 0; color: #c7d2fe; }
-.menu nav a[aria-current="page"] { color: #fff; }
+.menu nav a[aria-current] { color: #fff; }
 
-@media (max-width: 52rem) {
-  .nav, .header-cta { display: none !important; }
-  .menu { display: block; }
+/* The way to the Marketplace never leaves the bar; where space is short it is the menu that folds
+   and the label that shortens. */
+@media (max-width: 73rem) { .cta-where { display: none; } }
+@media (max-width: 56rem) {
+  .nav { display: none; }
+  .header-cta.btn { margin-left: auto; }
+  .menu { display: block; margin-left: 0; }
+  .bar { gap: 0.6rem; }
 }
+@media (max-width: 23rem) {
+  header .wrap { padding-inline: 0.85rem; }
+  header .brand { gap: 0.45rem; font-size: 0.98rem; }
+  header .brand .mark { width: 30px; height: 30px; }
+  .brand-text small { font-size: 0.7rem; }
+  .header-cta.btn { padding-inline: 0.7rem; font-size: 0.84rem; }
+}
+@media (max-width: 21.5rem) { header .brand .mark { display: none; } }
 
 /* ── hero ───────────────────────────────────────────────────────────────── */
 
@@ -1227,6 +1252,10 @@ b.warn { color: var(--warn); }
   text-wrap: balance;
 }
 .doc-meta { margin: 0.9rem 0 0; color: var(--subtle); font-size: 0.95rem; }
+.doc-meta + .doc-meta { margin-top: 0.3rem; }
+/* An article's head is shorter, so its answer and the app both fit the first screen of a laptop. */
+.doc-head-article .wrap { padding-block: clamp(2rem, 3.4vw, 2.6rem) clamp(1.5rem, 2.4vw, 1.9rem); }
+.doc-head-article + .doc { padding-top: 2.1rem; }
 
 .doc {
   display: grid;
@@ -1300,6 +1329,28 @@ b.warn { color: var(--warn); }
   color: var(--muted);
   font-size: 0.92rem;
   line-height: 1.55;
+}
+
+/* The product in an article, right after its short answer: the article's own type and colours, no
+   box, no tint, no motion. What looks like an ad is skipped. */
+.pitch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 18.5rem);
+  gap: 1.25rem 2rem;
+  align-items: center;
+  margin-top: 1.9rem;
+}
+.pitch p { margin: 0; }
+.pitch .pitch-go { margin-top: 0.8rem; }
+.pitch-go a { font-weight: 680; }
+.pitch-go span { display: block; margin-top: 0.15rem; color: var(--subtle); font-size: 0.88rem; }
+.pitch img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(15 23 42 / 0.1), 0 18px 40px -22px rgb(15 23 42 / 0.45);
 }
 
 .prose h2, .prose h3, .prose h4 {
@@ -1479,6 +1530,8 @@ body:not(.home) footer.site { margin-top: 3rem; }
 }
 
 @media (max-width: 40rem) {
+  .pitch { grid-template-columns: minmax(0, 1fr); }
+  .pitch img { max-width: 21rem; }
   .hero-visual { padding-inline: 0; }
   .float-load { display: none; }
   .float-preview { position: relative; left: auto; bottom: auto; width: auto; margin: -1.5rem 0.75rem 0; }

@@ -34,7 +34,22 @@ const LISTING = 'https://marketplace.atlassian.com/apps/2134578868';
 // docs/SEO.md, row B2): the Product Hunt page is public since the launch on 2026-11-27.
 const PRODUCT_HUNT = 'https://www.producthunt.com/products/scope-planner-for-jira';
 const DEMO_VIDEO = 'https://www.youtube.com/watch?v=Fwu-1fwdugA';
-const LISTING_FOOTER = `${LISTING}?utm_source=dsplugins.dev&amp;utm_medium=referral&amp;utm_campaign=website&amp;utm_content=footer`;
+/** The listing with UTM tags, ready for an href. `content` names the place, then the page. */
+const listingLink = (content) =>
+  `${LISTING}?utm_source=dsplugins.dev&amp;utm_medium=referral&amp;utm_campaign=website&amp;utm_content=${content}`;
+const LISTING_FOOTER = listingLink('footer');
+
+/**
+ * The header's links. A visitor lands on any page, mostly an article from a search, so the header
+ * says what the site is about and leads on from there; Privacy and Terms are in the footer.
+ */
+const NAV = [
+  { label: 'How it works', href: '/#how' },
+  { label: 'Pricing', href: '/#pricing' },
+  { label: 'Articles', href: '/articles/', section: 'articles' },
+  { label: 'User guide', href: '/guide/', section: 'guide' },
+  { label: 'Support', href: '/support/', section: 'support' },
+];
 
 /**
  * Links to other products in the same market carry rel="nofollow": a link that recommends or names a
@@ -156,6 +171,9 @@ const PAGES = [
   {
     src: 'articles/bulk-edit-story-points.md',
     out: 'articles/bulk-edit-story-points-in-jira',
+    pitch: { img: 'bulk', w: 340, h: 202,
+      text: "<strong>A different number for every issue?</strong> <a href=\"/\">Scope Planner</a>, our Jira app, puts the whole sprint in one table: type each issue's points in its row, or set one value on all the rows you tick, then send everything to Jira at once <em>(Pro)</em>.",
+      alt: "Scope Planner's bulk bar: one story point value typed once, for every ticked issue." },
     label: 'Bulk-edit story points in Jira',
     eyebrow: 'Articles',
     nav: false,
@@ -174,6 +192,9 @@ const PAGES = [
   {
     src: 'articles/story-points-vs-time-estimates.md',
     out: 'articles/story-points-vs-time-estimates',
+    pitch: { img: 'estimates', w: 340, h: 202,
+      text: "<strong>Using both?</strong> <a href=\"/\">Scope Planner</a>, our Jira app, shows story points, original and remaining time side by side for every issue of the sprint, in one table you can edit.",
+      alt: "Scope Planner's table: story points, original and remaining time in every row." },
     label: 'Story points vs. time estimates',
     eyebrow: 'Articles',
     nav: false,
@@ -190,6 +211,9 @@ const PAGES = [
   {
     src: 'articles/sprint-velocity-in-jira.md',
     out: 'articles/sprint-velocity-in-jira',
+    pitch: { img: 'load', w: 270, h: 188,
+      text: "<strong>Planning the next sprint with this number?</strong> <a href=\"/\">Scope Planner</a>, our Jira app, shows the sprint's total against your target velocity <em>(Pro)</em> while you estimate, so you see the overflow before the sprint starts.",
+      alt: "Scope Planner: 90 story points against a target of 83.4, in red, and each person's load with a warning on the highest." },
     label: 'Sprint velocity in Jira',
     eyebrow: 'Articles',
     nav: false,
@@ -206,6 +230,9 @@ const PAGES = [
   {
     src: 'articles/velocity-per-assignee.md',
     out: 'articles/velocity-per-assignee-in-jira',
+    pitch: { img: 'load', w: 270, h: 188,
+      text: "<strong>Need each person's load before the sprint starts?</strong> In <a href=\"/\">Scope Planner</a>, our Jira app, the workload view <em>(Pro)</em> adds up story points per person while you plan and flags anyone above 1.5 times the average.",
+      alt: "Scope Planner's Workload tab: story points per person, with a warning on the highest." },
     label: 'Velocity per assignee in Jira',
     eyebrow: 'Articles',
     nav: false,
@@ -226,6 +253,9 @@ const PAGES = [
   {
     src: 'articles/story-points-in-jira.md',
     out: 'articles/story-points-in-jira',
+    pitch: { img: 'picker', w: 278, h: 154,
+      text: "<strong>A whole sprint to fill in?</strong> <a href=\"/\">Scope Planner</a>, our Jira app, lists every work item of the sprint in one table: click a cell, pick the points, check the changes, then send them all to Jira at once <em>(Pro)</em>.",
+      alt: "Scope Planner: a story points cell open, with the values of the scale under it." },
     label: 'Story points in Jira',
     eyebrow: 'Articles',
     nav: false,
@@ -244,6 +274,9 @@ const PAGES = [
   {
     src: 'articles/original-vs-remaining-estimate-in-jira.md',
     out: 'articles/original-vs-remaining-estimate-in-jira',
+    pitch: { img: 'estimates', w: 340, h: 202,
+      text: "<strong>Setting both for a whole sprint?</strong> <a href=\"/\">Scope Planner</a>, our Jira app, has both fields in every row and sets them on many rows at once, which Jira's bulk change cannot do. Everything goes to Jira in one pass <em>(Pro)</em>.",
+      alt: "Scope Planner's table: original and remaining time in every row, beside story points." },
     label: 'Original vs remaining estimate in Jira',
     eyebrow: 'Articles',
     nav: false,
@@ -264,6 +297,9 @@ const PAGES = [
   {
     src: 'articles/sprint-capacity-planning-in-jira.md',
     out: 'articles/sprint-capacity-planning-in-jira',
+    pitch: { img: 'load', w: 270, h: 188,
+      text: "<strong>Want Jira to keep the count?</strong> <a href=\"/\">Scope Planner</a>, our Jira app, shows the sprint's points against your capacity while you estimate, and flags anyone above 1.5 times the average load <em>(both Pro)</em>.",
+      alt: "Scope Planner: 90 story points against a target of 83.4, in red, and each person's load with a warning on the highest." },
     label: 'Sprint capacity planning in Jira',
     eyebrow: 'Articles',
     nav: false,
@@ -282,6 +318,9 @@ const PAGES = [
   {
     src: 'articles/planning-poker-to-jira.md',
     out: 'articles/planning-poker-to-jira',
+    pitch: { img: 'preview', w: 340, h: 193,
+      text: "<strong>One table beside the voting room.</strong> In <a href=\"/\">Scope Planner</a>, our Jira app, you click each agreed number in its issue's row, see exactly what will change, and send the whole session to Jira in one pass <em>(Pro)</em>.",
+      alt: "Scope Planner's Sprint Preview: each story point value and what it does in Jira." },
     label: 'From planning poker to Jira',
     eyebrow: 'Articles',
     nav: false,
@@ -535,6 +574,11 @@ const PARTNER_MARK = `<svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
           .join('')}</g>
       </svg>`;
 
+/** The app's own icon, the one the Marketplace listing shows: a visitor meets the same mark there. */
+const APP_MARK = `<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#4F46E5"/>${[16, 29, 42]
+  .map((y) => `<rect x="11" y="${y}" width="26" height="9" rx="4.5" fill="#fff" opacity=".45"/><rect x="43" y="${y}" width="10" height="9" rx="3" fill="#fff"/>`)
+  .join('')}</svg>`;
+
 /**
  * schema.org data for search engines, as one JSON-LD block per page. A data block, not a script:
  * the browser never executes it, so "no scripts" above still holds.
@@ -674,10 +718,11 @@ function structuredData(page, title, description, mainHtml) {
 }
 
 function layout({ page, title, description, mainHtml, here }) {
-  const links = PAGES.filter((p) => p.nav !== false).map((p) => {
-    const current = p.out === here ? ' aria-current="page"' : '';
-    return `<a href="${hrefOf(p)}"${current}>${p.label}</a>`;
+  const links = NAV.map(({ label, href, section }) => {
+    const current = section && here === section ? ' aria-current="page"' : section && here?.startsWith(`${section}/`) ? ' aria-current="true"' : '';
+    return `<a href="${href}"${current}>${label}</a>`;
   });
+  const place = !here ? '404' : here === '.' ? 'home' : here.split('/').pop();
   const year = new Date().getUTCFullYear();
   const canonical = page ? `${ORIGIN}${hrefOf(page)}` : null;
   return `<!doctype html>
@@ -707,14 +752,14 @@ ${canonical ? `<meta property="og:url" content="${canonical}">\n` : ''}<meta pro
   <a class="skip" href="#main">Skip to content</a>
   <header class="site">
     <div class="wrap bar">
-      <a class="brand" href="/" aria-label="DSPlugins — home">
-      ${PARTNER_MARK}
-        <span>DSPlugins</span>
+      <a class="brand" href="/">
+        ${APP_MARK}
+        <span class="brand-text"><b>Scope Planner</b> <small>Estimation app for Jira</small></span>
       </a>
       <nav class="nav" aria-label="Site">
         ${links.join('\n        ')}
       </nav>
-      <a class="btn btn-sm header-cta" href="mailto:support@dsplugins.dev">Contact</a>
+      <a class="btn btn-sm header-cta" href="${listingLink(`header_${place}`)}" aria-label="Try it free on Atlassian Marketplace">Try it free<span class="cta-where"> on Atlassian Marketplace</span></a>
       <details class="menu">
         <summary aria-label="Menu"><span></span></summary>
         <nav aria-label="Site (mobile)">
@@ -773,6 +818,36 @@ ${mainHtml}
 `;
 }
 
+/**
+ * The product, once, at the moment an article has given its short answer: a sentence about this
+ * article's own job, a link to the listing and a readable piece of the real screen. It is set as the
+ * article's text, not as a banner: people skip what looks like an ad (nngroup.com, Banner Blindness
+ * Revisited). An article without one FAILS the build, so no way into the site can miss it.
+ */
+function withPitch(page, bodyHtml) {
+  const { pitch } = page;
+  const at = bodyHtml.indexOf('<h2');
+  if (!pitch || at < 0) {
+    console.error(`✗ ${page.src}: an article needs a \`pitch\` and a first ## heading to stand before.`);
+    process.exit(1);
+  }
+  const slug = page.out.split('/').pop();
+  // The owner's rule: a text published for the app has plain characters only.
+  const odd = `${pitch.text}${pitch.alt}`.match(/[^\x20-\x7e]/);
+  if (odd) {
+    console.error(`✗ ${page.src}: the pitch holds "${odd[0]}"; use plain characters only.`);
+    process.exit(1);
+  }
+  const html = `<aside class="pitch" aria-label="Scope Planner, our Jira app">
+  <div>
+    <p>${pitch.text}</p>
+    <p class="pitch-go"><a href="${listingLink(`intro_${slug}`)}">Try it free on Atlassian Marketplace</a> <span>Free for Jira sites of up to 10 users, with a free trial for larger ones.</span></p>
+  </div>
+  <img src="/assets/pitch/${pitch.img}.webp" width="${pitch.w}" height="${pitch.h}" decoding="async" alt="${escapeHtml(pitch.alt)}">
+</aside>\n`;
+  return bodyHtml.slice(0, at) + html + bodyHtml.slice(at);
+}
+
 /** A synced Markdown document: a header band, an "On this page" index, then the prose. */
 function documentMain({ page, bodyHtml, toc, placed = [] }) {
   let rest = bodyHtml;
@@ -806,7 +881,8 @@ function documentMain({ page, bodyHtml, toc, placed = [] }) {
       </aside>`
     : '';
   const isArticle = page.out.startsWith('articles/');
-  if (isArticle) meta += `\n        <p class="doc-meta">By the team behind Scope Planner &middot; <a href="/about/">About DSPlugins</a></p>`;
+  if (isArticle) meta += `\n        <p class="doc-meta">By <a href="/about/">DSPlugins</a>, the team behind <a href="/">Scope Planner</a>, a Jira app for estimating a whole sprint in one table</p>`;
+  if (isArticle) rest = withPitch(page, rest);
   const eyebrow = isArticle ? `<a href="/articles/">${escapeHtml(page.eyebrow)}</a>` : escapeHtml(page.eyebrow);
   const related = (page.related ?? []).map((out) => {
     const r = PAGES.find((p) => p.out === out);
@@ -825,7 +901,7 @@ function documentMain({ page, bodyHtml, toc, placed = [] }) {
           </ul>
         </aside>`
     : '';
-  return `    <div class="doc-head">
+  return `    <div class="doc-head${isArticle ? ' doc-head-article' : ''}">
       <div class="wrap">
         <p class="eyebrow">Scope Planner &middot; ${eyebrow}</p>
         <h1>${heading}</h1>${meta}
