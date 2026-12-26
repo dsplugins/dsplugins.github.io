@@ -10,7 +10,7 @@
 - Drafts: work is saved to a private draft first; sharing it makes a team draft the whole team can review. Nothing reaches Jira until someone reviews the Sprint Preview and publishes.
 - Free tier: the estimation table, private and team drafts, totals and the Sprint Preview. A free tier can estimate but cannot write to Jira.
 - Pro tier: publishing the estimates to Jira (and retrying a failed publish), CSV export, per-assignee workload with capacity warnings, estimation history per issue, and target velocity calculated from closed sprints. Pro is a subscription sold through the Atlassian Marketplace, which handles all billing; current prices and any free allowance are on the listing's pricing tab.
-- Install: Atlassian Marketplace, "Scope Planner – Bulk Story Points & Time Estimates for Jira".
+- Install: Atlassian Marketplace, "Scope Planner - Bulk Story Points & Time Estimates for Jira".
 - Support: support@dsplugins.dev, answered by the people who build the app.
 
 ## Scope Planner
