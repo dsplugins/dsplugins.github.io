@@ -33,7 +33,7 @@ const LISTING = 'https://marketplace.atlassian.com/apps/2134578868';
 // Other pages about this same app, for the structured data's sameAs and llms.txt (scope-planner
 // docs/SEO.md, row B2): the Product Hunt page is public since the launch on 2026-11-27.
 const PRODUCT_HUNT = 'https://www.producthunt.com/products/scope-planner-for-jira';
-const DEMO_VIDEO = 'https://www.youtube.com/watch?v=Fwu-1fwdugA';
+const DEMO_VIDEO = 'https://www.youtube.com/watch?v=Pn6Y_2PpCC4';
 /** The listing with UTM tags, ready for an href. `content` names the place, then the page. */
 const listingLink = (content) =>
   `${LISTING}?utm_source=dsplugins.dev&amp;utm_medium=referral&amp;utm_campaign=website&amp;utm_content=${content}`;
@@ -790,7 +790,7 @@ ${mainHtml}
           <a href="/articles/">Articles</a>
           <a href="/#pricing">Free and Pro</a>
           <a href="${LISTING_FOOTER}">Atlassian Marketplace</a>
-          <a href="https://www.youtube.com/watch?v=Fwu-1fwdugA" target="_blank" rel="noopener noreferrer">Demo video ↗</a>
+          <a href="${DEMO_VIDEO}" target="_blank" rel="noopener noreferrer">Demo video ↗</a>
         </div>
         <div>
           <h2>Help</h2>
@@ -1042,7 +1042,7 @@ ${llmsGroup((p) => ['about.md', 'privacy.md', 'terms.md'].includes(p.src))}
 - [Atlassian Marketplace listing](${LISTING}): install, pricing tab and reviews.
 - [DSPlugins partner page on the Marketplace](https://marketplace.atlassian.com/vendors/1218450/)
 - [Product Hunt](${PRODUCT_HUNT}): the launch page (November 27, 2026), with comments and reviews.
-- [Demo video](${DEMO_VIDEO}): a 37-second demo of the app.
+- [Demo video](${DEMO_VIDEO}): a 38-second demo of the app.
 - [Sitemap](${ORIGIN}/sitemap.xml): every public page.
 `;
 if (/@(?!dsplugins\.dev\b)/.test(llms) || /\bundefined\b/.test(llms)) {
