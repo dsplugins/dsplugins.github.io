@@ -1,6 +1,6 @@
 # Sprint capacity planning in Jira in 15 minutes
 
-_Last updated: 10 December 2026_
+_Last updated: 26 December 2026_
 
 **Short answer:** sprint capacity is how much work your team can take into the next sprint. Start from
 the average velocity of your last three to five sprints, scale it to the person-days the team actually

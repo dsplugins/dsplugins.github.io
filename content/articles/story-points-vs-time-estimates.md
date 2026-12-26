@@ -1,6 +1,6 @@
 # Story points vs. time estimates in Jira
 
-_Last updated: 3 November 2026_
+_Last updated: 26 December 2026_
 
 **Short answer:** use story points to plan sprints and time estimates to track work in progress.
 Points compare work with other work, so they are quick to agree on and they feed velocity. Hours say

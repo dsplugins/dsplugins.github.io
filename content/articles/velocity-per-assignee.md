@@ -1,6 +1,6 @@
 # Velocity per assignee in Jira: how to get it, and when not to
 
-_Last updated: 3 November 2026_
+_Last updated: 26 December 2026_
 
 **Short answer:** Jira has no velocity report per person. Its velocity report measures the whole team
 on a board. You can still get completed story points per assignee by exporting a search to a
