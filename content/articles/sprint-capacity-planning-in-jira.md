@@ -156,7 +156,7 @@ keeps the number for you, but the adjustment for who is away is still yours to t
 
 [Scope Planner](/) is a Jira Cloud app that loads a sprint, a backlog or any JQL into one table and
 keeps the totals in view while you estimate. It is on the
-[Atlassian Marketplace](https://marketplace.atlassian.com/apps/2134578868?utm_source=dsplugins.dev&utm_medium=referral&utm_campaign=website&utm_content=sprint-capacity-planning-in-jira), free for teams of up to 10 users and with a free trial for larger ones.
+[Atlassian Marketplace](https://marketplace.atlassian.com/apps/2134578868?utm_source=dsplugins.dev&utm_medium=referral&utm_campaign=website&utm_content=sprint-capacity-planning-in-jira), free for Jira sites of up to 10 users and with a free trial for larger ones.
 
 - **The total against your capacity.** Set a 🚀 **Target Velocity** in ⚙️ Preferences, and the totals
   bar shows the table's story points against it, such as *90 / 83.4*, in red once the total goes over.

@@ -20,36 +20,32 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dsplugins.dev/#org","name":"DSPlugins","url":"https://dsplugins.dev/","logo":"https://dsplugins.dev/assets/favicon.svg","email":"support@dsplugins.dev","sameAs":["https://marketplace.atlassian.com/vendors/1218450/","https://www.youtube.com/@dsplugins","https://github.com/dsplugins"]},{"@type":"WebSite","@id":"https://dsplugins.dev/#site","url":"https://dsplugins.dev/","name":"DSPlugins","publisher":{"@id":"https://dsplugins.dev/#org"}},{"@type":"SoftwareApplication","@id":"https://dsplugins.dev/#app","name":"Scope Planner","alternateName":"Scope Planner for Jira","description":"Estimate story points and time for a whole Jira sprint, backlog or any JQL in one table. Review every change, then publish to Jira in one pass.","url":"https://dsplugins.dev/","image":"https://dsplugins.dev/assets/og-banner.png","applicationCategory":"BusinessApplication","applicationSubCategory":"Agile estimation","operatingSystem":"Jira Cloud","softwareHelp":{"@type":"CreativeWork","url":"https://dsplugins.dev/guide/"},"installUrl":"https://marketplace.atlassian.com/apps/2134578868","sameAs":["https://marketplace.atlassian.com/apps/2134578868","https://www.producthunt.com/products/scope-planner-for-jira"],"publisher":{"@id":"https://dsplugins.dev/#org"}},{"@type":"FAQPage","@id":"https://dsplugins.dev/#faq","url":"https://dsplugins.dev/","mainEntity":[{"@type":"Question","name":"Does anything reach Jira while we estimate?","acceptedAnswer":{"@type":"Answer","text":"No. Drafts live in the app’s own storage, not in your issues. Nothing is written to Jira until someone reviews the change in Sprint Preview and publishes it."}},{"@type":"Question","name":"Can a teammate overwrite my numbers?","acceptedAnswer":{"@type":"Answer","text":"Not by accident. Only your private draft is edited directly; changes reach the team draft whole, through a review screen that shows row by row what will change."}},{"@type":"Question","name":"What works without a Pro subscription?","acceptedAnswer":{"@type":"Answer","text":"The estimation table, private and team drafts, totals and Sprint Preview. You cannot publish estimates into Jira — your drafts are kept, and publishing becomes available as soon as a subscription or trial is active. On a site of up to 10 users the subscription is free, so everything works there."}},{"@type":"Question","name":"What does a Jira admin need to set up?","acceptedAnswer":{"@type":"Answer","text":"Once per site: which Jira fields hold your estimates. 🔍 Detect Fields scans your fields and suggests the mappings; the user guide walks through it."}},{"@type":"Question","name":"Where is our data stored?","acceptedAnswer":{"@type":"Answer","text":"In Atlassian Forge hosted storage, inside your own Atlassian site. The developer operates no infrastructure of its own and receives no copies of your data. Details are in the privacy policy."}},{"@type":"Question","name":"How do we get help?","acceptedAnswer":{"@type":"Answer","text":"Email support@dsplugins.dev. Every message is answered by the people who build the app; we aim to reply within one business day. Hours and what to include are on the support page."}}]}]}</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=6ed06f7b1c">
+<link rel="stylesheet" href="/style.css?v=776c173194">
 </head>
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site">
     <div class="wrap bar">
-      <a class="brand" href="/" aria-label="DSPlugins — home">
-      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#0F172A"/>
-        <circle cx="32" cy="32" r="19" fill="#FBBF24" opacity=".2"/>
-        <g fill="#FBBF24"><circle cx="32" cy="32" r="11"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(0 32 32)"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(45 32 32)"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(90 32 32)"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(135 32 32)"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(180 32 32)"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(225 32 32)"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(270 32 32)"/><path d="M32,16.5 L30.2,6 A1.8,1.8 0 0 1 33.8,6 Z" transform="rotate(315 32 32)"/></g>
-      </svg>
-        <span>DSPlugins</span>
+      <a class="brand" href="/">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#4F46E5"/><rect x="11" y="16" width="26" height="9" rx="4.5" fill="#fff" opacity=".45"/><rect x="43" y="16" width="10" height="9" rx="3" fill="#fff"/><rect x="11" y="29" width="26" height="9" rx="4.5" fill="#fff" opacity=".45"/><rect x="43" y="29" width="10" height="9" rx="3" fill="#fff"/><rect x="11" y="42" width="26" height="9" rx="4.5" fill="#fff" opacity=".45"/><rect x="43" y="42" width="10" height="9" rx="3" fill="#fff"/></svg>
+        <span class="brand-text"><b>Scope Planner</b> <small>Estimation app for Jira</small></span>
       </a>
       <nav class="nav" aria-label="Site">
-        <a href="/" aria-current="page">Scope Planner</a>
+        <a href="/#how">How it works</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/articles/">Articles</a>
         <a href="/guide/">User guide</a>
         <a href="/support/">Support</a>
-        <a href="/privacy/">Privacy</a>
-        <a href="/terms/">Terms</a>
       </nav>
-      <a class="btn btn-sm header-cta" href="mailto:support@dsplugins.dev">Contact</a>
+      <a class="btn btn-sm header-cta" href="https://marketplace.atlassian.com/apps/2134578868?utm_source=dsplugins.dev&amp;utm_medium=referral&amp;utm_campaign=website&amp;utm_content=header_home" aria-label="Try it free on Atlassian Marketplace">Try it free<span class="cta-where"> on Atlassian Marketplace</span></a>
       <details class="menu">
         <summary aria-label="Menu"><span></span></summary>
         <nav aria-label="Site (mobile)">
-          <a href="/" aria-current="page">Scope Planner</a>
+          <a href="/#how">How it works</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="/articles/">Articles</a>
           <a href="/guide/">User guide</a>
           <a href="/support/">Support</a>
-          <a href="/privacy/">Privacy</a>
-          <a href="/terms/">Terms</a>
           <a href="mailto:support@dsplugins.dev">support@dsplugins.dev</a>
         </nav>
       </details>

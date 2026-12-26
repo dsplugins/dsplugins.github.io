@@ -112,13 +112,18 @@ captures itself — the admin page, its Detect Fields result and the Scope Build
 
 ```bash
 node guide-capture.mjs ../scope-planner   # → .work/raw/ (gitignored); READ-ONLY on the live staging app
-node shots.mjs ../scope-planner           # → assets/static/{shots,guide}/
+node shots.mjs ../scope-planner           # → assets/static/{shots,guide,pitch}/
 npm run build
 ```
 
 `guide-capture.mjs` clicks only *Detect Fields*, the Scope Builder button and its project list —
 never *Apply to form*, *Save* or a sprint — but it does drive the live staging app as user A, so
 not during someone's manual pass there.
+
+### Pictures in the articles
+
+Each article's paragraph about the app has one small picture beside it, in `assets/static/pitch/`: a
+piece of the same listing captures, cut by the same command (the `PITCH` table in `shots.mjs`).
 
 **These captures show the demo teammates' avatars — Unsplash portraits of real people** (the app
 repo's `docs/MARKETPLACE.md` §6a has their provenance). The app repo keeps them out of its own git
@@ -144,6 +149,17 @@ hover anchors, an *On this page* index built from the `##` headings (a sticky si
 screens, a collapsed `<details>` on narrow ones), and a framed scroll box around tables. A
 `_Last updated: …_` line directly under the title moves into the page header.
 
+**The way to the Marketplace from any page** (since 2026-12-26). Visitors arrive on an article from a
+search, not on the landing page, and the first link to the listing used to be 3–6 screens down. So:
+
+- **The header** says what the site is about (*Scope Planner, Estimation app for Jira*) and ends with
+  *Try it free on Atlassian Marketplace*, which stays in sight on a phone as *Try it free*. Its links are
+  the `NAV` list in `build.mjs`; Privacy and Terms are in the footer, the contact is on *Support*.
+- **Each article** gets one paragraph about the app right after its short answer: `pitch` in its `PAGES`
+  entry, a sentence about that article's own job and a picture. It is set as the article's own text, not
+  as a banner. **The build fails** on an article without one, and on a character outside plain ASCII in
+  it (the owner's rule for published texts). Its wording is the owner's: approved on 2026-12-26.
+
 **Search engines.** The build also writes `robots.txt` and `sitemap.xml` (every page in `PAGES`;
 `<lastmod>` only from a source's own `_Last updated: …_` line, because a date from the build or a
 shallow checkout would make the `check` job's diff fail by itself), and one JSON-LD block per page:
@@ -166,8 +182,8 @@ re-check verification and pick up the sitemap.
 
 **Articles** are `content/articles/*.md`, each with an entry in `PAGES`: a `title` in search-result
 wording, a `published` date, `related` articles (an unknown one fails the build) and optional
-`figures`, which work like `GUIDE_FIGURES`. They stay out of the header; the landing page's *Articles*
-section, the footer and the sitemap link them. That section has four cards, a four-column grid, so the
+`figures`, which work like `GUIDE_FIGURES`. The header links the *Articles* page, not each one; the landing
+page's *Articles* section, the footer and the sitemap link them. That section has four cards, a four-column grid, so the
 fifth article (*Story points in Jira*, 2026-11-18) is linked from its intro line instead of a card that
 would sit alone on a row, and so are the sixth (*Original vs remaining estimate in Jira*, 2026-12-09),
 the seventh (*Sprint capacity planning in Jira*, 2026-12-10) and the eighth (*From planning poker to
@@ -231,7 +247,8 @@ commit metadata here, since this repo is public. It must not reappear in `conten
 
 The listing went public on 2026-11-03. It is linked from the hero's first button and the
 *Free and Pro* buttons (*Try it free on Atlassian Marketplace*, *See prices*), the footer's
-*Atlassian Marketplace* under *Product*, one sentence in each article's Scope Planner section, one in
+*Atlassian Marketplace* under *Product*, the header's button on every page and the paragraph at the top of
+each article (both since 2026-12-26), one sentence in each article's Scope Planner section, one in
 the About page's *What we make* (since 2026-11-18), and the landing page's `SoftwareApplication`
 (`installUrl`, `sameAs`). The rules, each with its reason:
 
@@ -240,7 +257,8 @@ the About page's *What we make* (since 2026-11-18), and the landing page's `Soft
   2026-11-03). The redirect keeps the query string.
 - **UTM tags on every link a visitor clicks:** `utm_source=dsplugins.dev`, `utm_medium=referral`,
   `utm_campaign=website`, and `utm_content` naming the place (`hero`, `pricing`, `pricing-prices`,
-  `footer`, `about`, or the article's slug). Atlassian copies them into the *attribution* of each new
+  `footer`, `about`, or the article's slug; `header_` and the page for the header's button, `intro_` and the
+  slug for the paragraph at the top of an article). Atlassian copies them into the *attribution* of each new
   evaluation (*Reports → Licenses → With additional insights*; developer.atlassian.com, *Marketing
   funnel insights*), and the listing's own GA4 property reads them too. They carry no personal
   data, which Atlassian requires. The structured data takes the bare URL: it is an identity, not a

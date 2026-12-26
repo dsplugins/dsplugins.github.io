@@ -98,7 +98,7 @@ one or two issues that is fine. For a whole sprint it means three things:
 
 [Scope Planner](/) is a Jira Cloud app that loads a sprint, a backlog or any JQL into one table, so
 you estimate where you can see every issue. It is on the
-[Atlassian Marketplace](https://marketplace.atlassian.com/apps/2134578868?utm_source=dsplugins.dev&utm_medium=referral&utm_campaign=website&utm_content=planning-poker-to-jira), free for teams of up to 10 users and with a free trial for larger ones.
+[Atlassian Marketplace](https://marketplace.atlassian.com/apps/2134578868?utm_source=dsplugins.dev&utm_medium=referral&utm_campaign=website&utm_content=planning-poker-to-jira), free for Jira sites of up to 10 users and with a free trial for larger ones.
 In a planning poker session it works like this:
 
 1. **Open the scope.** On a sprint's **⋯** menu, **Scope Planner** loads that sprint; for a
