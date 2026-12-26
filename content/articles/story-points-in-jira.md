@@ -1,6 +1,6 @@
 # Story points in Jira: how to turn them on, add them and find a missing field
 
-_Last updated: 18 November 2026_
+_Last updated: 26 December 2026_
 
 **Short answer:** Jira keeps story points in a number field: **Story Points** in company-managed
 spaces, **Story point estimate** in team-managed ones. Turn estimation on for the board or the space,

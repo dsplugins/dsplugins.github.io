@@ -1,6 +1,6 @@
 # From planning poker to Jira: getting the numbers into the issues
 
-_Last updated: 11 December 2026_
+_Last updated: 26 December 2026_
 
 **Short answer:** Jira Cloud has no planning poker of its own, so the team votes in another tool and
 someone carries each agreed number into its issue. Before the session, settle the estimate field and

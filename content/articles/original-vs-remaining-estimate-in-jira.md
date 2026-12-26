@@ -1,6 +1,6 @@
 # Original vs remaining estimate in Jira — and how to set both for a whole sprint
 
-_Last updated: 9 December 2026_
+_Last updated: 26 December 2026_
 
 **Short answer:** the **Original Estimate** is how long a work item was expected to take when it was
 planned, and Jira never changes it on its own: it is the baseline. The **Remaining Estimate**, shown as

@@ -1,6 +1,6 @@
 # How to calculate sprint velocity in Jira
 
-_Last updated: 3 November 2026_
+_Last updated: 26 December 2026_
 
 **Short answer:** sprint velocity is the amount of work a team finishes in a sprint, usually in story
 points. Average velocity is the sum of the completed work over your last few sprints, divided by the

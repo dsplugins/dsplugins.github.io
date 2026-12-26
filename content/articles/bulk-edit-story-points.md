@@ -1,6 +1,6 @@
 # How to bulk-edit story points in Jira
 
-_Last updated: 3 November 2026_
+_Last updated: 26 December 2026_
 
 **Short answer:** to set the same story points on many issues, use Jira's bulk change: search for the
 issues, open **More actions (•••)**, choose **Bulk change work items**, then **Edit work items**. To
